@@ -52,6 +52,7 @@
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Open requests</span></nav>
       <h1>Open requests</h1>
       <p class="lead">Claim a request that fits your skills.</p>
+      <p style="margin-top:1rem">Not a maker yet? <a href="join.html">Apply to join Symbio</a></p>
     </div>
   </section>
 
@@ -85,7 +86,7 @@
       </div>
       <div>
         <h4>Build</h4>
-        <ul><li><a href="makers.html">Open requests</a></li><li><a href="messages.html">Messages</a></li></ul>
+        <ul><li><a href="join.html">Join as a maker</a></li><li><a href="makers.html">Open requests</a></li><li><a href="messages.html">Messages</a></li></ul>
       </div>
       <div>
         <h4>Account</h4>
@@ -133,7 +134,7 @@
     const b = e.target.closest('.btn-claim'); if (!b) return;
     const me = S.user();
     if (!me) { location.href = S.signInUrl('makers.html'); return; }
-    if (me.role !== 'maker' && me.role !== 'reviewer') { symbioToast('Only makers can claim requests.'); return; }
+    if (me.role !== 'maker' && me.role !== 'reviewer') { symbioToast('Only makers can claim requests. Apply to join as a maker on the Join page.'); return; }
     const id = Number(b.dataset.id), r = REQS[id], st = S.state();
     if (isClaimed(id)) { st.claimed = st.claimed.filter(c => c.i !== id); symbioToast('Released ' + r.name + '’s request'); }
     else { st.claimed.push({ i: id, by: me.id, stage: 'claimed' }); S.log([me.id], me.name + ' claimed ' + r.name + '’s request'); symbioToast('Claimed ' + r.name + '’s request'); }
