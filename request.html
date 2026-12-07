@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request a tool | Symbio</title>
+  <meta name="description" content="Tell Symbio about a daily task that's hard with limited hand mobility. Speak or type your request in about three minutes.">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rubik:wght@500;600;700&family=Rubik+Mono+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%2317154a'/%3E%3Ccircle cx='14' cy='18' r='8' fill='%239edcff'/%3E%3Ccircle cx='22' cy='18' r='8' fill='%23ff9c98'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="utility">
+  <div class="wrap">
+    <p>Custom tools for people with limited hand mobility. Built by students, reviewed by occupational therapists.</p>
+    <div class="tools" role="group" aria-label="Accessibility options">
+      <button class="util-btn" type="button" data-a11y="text" aria-pressed="false"><b aria-hidden="true">A+</b> <span class="lbl">Larger text</span></button>
+      <button class="util-btn" type="button" data-a11y="contrast" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor"/></svg> High contrast</button>
+      <button class="util-btn" type="button" data-a11y="read" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg> Read aloud</button>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Symbio home">
+      <svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true"><defs><clipPath id="lm"><circle cx="14" cy="18" r="8"/></clipPath></defs><rect width="36" height="36" rx="10" fill="#17154a"/><circle cx="14" cy="18" r="8" fill="#9edcff"/><circle cx="22" cy="18" r="8" fill="#ff9c98"/><circle cx="22" cy="18" r="8" fill="#e3a8f2" clip-path="url(#lm)"/></svg>
+      <span class="logo-word">SYMBIO</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17154a" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html#how">How it works</a>
+      <a href="designs.html">Browse designs</a>
+      <a href="makers.html">For makers</a>
+      <a href="about.html">About</a>
+      <a class="btn btn-sm" href="request.html" aria-current="page">Request a tool</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero bg-cream" style="padding-bottom:2.5rem">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Request a tool</span></nav>
+      <h1>Tell us what’s hard. We’ll find the people to fix it.</h1>
+      <p class="lead">About three minutes. Mostly tapping, and you can speak instead of typing. There’s no cost to you during our pilot.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:2.5rem">
+    <div class="wrap request-layout">
+      <aside>
+        <ol class="progress" id="progress" aria-label="Request progress">
+          <li aria-current="step"><span class="p-num">1</span><span>The task</span></li>
+          <li><span class="p-num">2</span><span>Your hands</span></li>
+          <li><span class="p-num">3</span><span>Contact</span></li>
+          <li><span class="p-num">4</span><span>Review</span></li>
+        </ol>
+        <div class="help-box">
+          <strong>Prefer to talk to a person?</strong>
+          <p>Call us and we’ll fill this out with you.</p>
+          <a href="tel:+16175550142" style="font-weight:700;font-size:1.1rem">(617) 555-0142</a>
+          <p style="margin:.4rem 0 0;font-size:.85rem;color:var(--muted)">Mon–Fri, 9am–5pm ET</p>
+        </div>
+      </aside>
+
+      <div class="panel">
+        <form id="reqForm" novalidate>
+          <div id="designBanner" class="card" style="display:none;background:var(--t-review);border:0;margin-bottom:1.75rem;padding:1rem 1.15rem;display:none;align-items:center;gap:1rem">
+            <img id="bannerImg" src="" alt="" style="width:56px;height:56px;object-fit:contain;background:#fff;border-radius:12px;padding:4px">
+            <div><span style="font-size:.85rem;color:var(--muted)">You’re requesting</span><strong id="bannerTitle" style="display:block;color:var(--ink);font-size:1.05rem"></strong></div>
+          </div>
+
+          <!-- STEP 1 -->
+          <fieldset class="form-step" data-step="1" style="border:0;padding:0;margin:0">
+            <legend class="sr-only">Step 1 of 4: The task</legend>
+            <h2 tabindex="-1">What would you like help with?</h2>
+            <p class="lead">Pick the closest area. You can describe the details below.</p>
+            <div class="choice-grid" id="catChoices">
+              <label class="choice"><input type="radio" name="category" value="Hair &amp; grooming"><span class="c-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21c0-6 2-10 8-10s8 4 8 10"/><circle cx="12" cy="7" r="4"/></svg><b>Hair &amp; grooming</b><small>Tying hair, brushing, shaving</small></span></label>
+              <label class="choice"><input type="radio" name="category" value="Cooking &amp; eating"><span class="c-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2v9M4 2v6a3 3 0 0 0 6 0V2M7 11v11M17 22V2c-2.5 1.5-3.5 4-3.5 8h3.5"/></svg><b>Cooking &amp; eating</b><small>Utensils, cutting, pouring</small></span></label>
+              <label class="choice"><input type="radio" name="category" value="Opening things"><span class="c-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="12" height="13" rx="2"/><path d="M5 4h14v4H5z"/></svg><b>Opening things</b><small>Jars, bottles, packages</small></span></label>
+              <label class="choice"><input type="radio" name="category" value="Getting dressed"><span class="c-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 6l2 4 2-1v12h8V9l2 1 2-4-4-3c-1 2-2.5 3-4 3S9 5 8 3z"/></svg><b>Getting dressed</b><small>Buttons, zips, shoes</small></span></label>
+              <label class="choice"><input type="radio" name="category" value="Writing &amp; phones"><span class="c-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><b>Writing &amp; phones</b><small>Pens, keyboards, screens</small></span></label>
+              <label class="choice"><input type="radio" name="category" value="Around the house"><span class="c-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8M5 9v12h14V9"/><circle cx="15" cy="15" r="1"/></svg><b>Around the house</b><small>Keys, doors, switches</small></span></label>
+              <label class="choice"><input type="radio" name="category" value="Hobbies"><span class="c-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="10" height="14" rx="2" transform="rotate(-10 8 12)"/><rect x="11" y="5" width="10" height="14" rx="2" transform="rotate(10 16 12)"/></svg><b>Hobbies</b><small>Cards, knitting, gardening</small></span></label>
+              <label class="choice"><input type="radio" name="category" value="Something else"><span class="c-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg><b>Something else</b><small>Tell us below</small></span></label>
+            </div>
+
+            <div class="field">
+              <label for="task">Describe the task in your own words <span class="hint">For example: “I can’t hold a hair tie open while pulling my hair through with one hand.”</span></label>
+              <div class="textarea-wrap">
+                <textarea class="textarea" id="task" name="task" aria-describedby="dictStatus"></textarea>
+                <button class="dictate" type="button" id="dictBtn" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg>
+                  Speak instead
+                </button>
+                <span class="dictate-status" id="dictStatus" aria-live="polite"></span>
+              </div>
+            </div>
+            <p class="form-error" id="err1" role="alert">Please pick an area or describe the task so we know where to start.</p>
+          </fieldset>
+
+          <!-- STEP 2 -->
+          <fieldset class="form-step" data-step="2" style="border:0;padding:0;margin:0" hidden>
+            <legend class="sr-only">Step 2 of 4: Your hands</legend>
+            <h2 tabindex="-1">Tell us a little about your hands</h2>
+            <p class="lead">This helps makers size the tool. Skip anything you’d rather not share.</p>
+
+            <div class="field">
+              <span class="label" id="handLbl">Which hand do you use most?</span>
+              <div class="choice-row" role="radiogroup" aria-labelledby="handLbl">
+                <label class="choice"><input type="radio" name="hand" value="Left"><span class="c-box"><b>Left</b></span></label>
+                <label class="choice"><input type="radio" name="hand" value="Right"><span class="c-box"><b>Right</b></span></label>
+                <label class="choice"><input type="radio" name="hand" value="Both, with limits"><span class="c-box"><b>Both, with limits</b></span></label>
+                <label class="choice"><input type="radio" name="hand" value="I use other ways"><span class="c-box"><b>I use other ways</b></span></label>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="label" id="hardLbl">What makes it hard? <span class="hint">Choose all that apply.</span></span>
+              <div class="choice-row" role="group" aria-labelledby="hardLbl">
+                <label class="choice"><input type="checkbox" name="hard" value="Weak grip"><span class="c-box"><b>Weak grip</b></span></label>
+                <label class="choice"><input type="checkbox" name="hard" value="Pinching small things"><span class="c-box"><b>Pinching small things</b></span></label>
+                <label class="choice"><input type="checkbox" name="hard" value="Tremor"><span class="c-box"><b>Tremor</b></span></label>
+                <label class="choice"><input type="checkbox" name="hard" value="Only one hand works"><span class="c-box"><b>Only one hand works</b></span></label>
+                <label class="choice"><input type="checkbox" name="hard" value="Pain or stiffness"><span class="c-box"><b>Pain or stiffness</b></span></label>
+                <label class="choice"><input type="checkbox" name="hard" value="Limited reach"><span class="c-box"><b>Limited reach</b></span></label>
+                <label class="choice"><input type="checkbox" name="hard" value="Tires quickly"><span class="c-box"><b>Tires quickly</b></span></label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="tried">What have you already tried? <span class="hint">Optional. Products, tricks, or help from others.</span></label>
+              <div class="textarea-wrap">
+                <textarea class="textarea" id="tried" name="tried" style="min-height:120px"></textarea>
+                <button class="dictate" type="button" id="dictBtn2" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg>
+                  Speak instead
+                </button>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- STEP 3 -->
+          <fieldset class="form-step" data-step="3" style="border:0;padding:0;margin:0" hidden>
+            <legend class="sr-only">Step 3 of 4: Contact</legend>
+            <h2 tabindex="-1">How should your maker reach you?</h2>
+            <p class="lead">We only share this with the student maker and reviewer working on your tool.</p>
+
+            <div class="field">
+              <label for="name">Your first name</label>
+              <input class="input" id="name" name="name" autocomplete="given-name" style="max-width:420px">
+            </div>
+
+            <div class="field">
+              <span class="label" id="howLbl">Best way to reach you</span>
+              <div class="choice-row" role="radiogroup" aria-labelledby="howLbl" id="howGroup">
+                <label class="choice"><input type="radio" name="how" value="Phone call" checked><span class="c-box"><b>Phone call</b></span></label>
+                <label class="choice"><input type="radio" name="how" value="Text message"><span class="c-box"><b>Text message</b></span></label>
+                <label class="choice"><input type="radio" name="how" value="Email"><span class="c-box"><b>Email</b></span></label>
+                <label class="choice"><input type="radio" name="how" value="Video call"><span class="c-box"><b>Video call</b></span></label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="contact" id="contactLbl">Phone number</label>
+              <input class="input" id="contact" name="contact" type="tel" autocomplete="tel" inputmode="tel" style="max-width:420px">
+            </div>
+
+            <div class="field">
+              <label for="zip">ZIP code <span class="hint">So we can match you with a nearby makerspace.</span></label>
+              <input class="input" id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" style="max-width:200px">
+            </div>
+
+            <div class="choice-row">
+              <label class="choice"><input type="checkbox" name="helper" value="yes" id="helper"><span class="c-box"><b>A family member or caregiver is helping me</b></span></label>
+            </div>
+            <p class="form-error" id="err3" role="alert">Please add your first name and a way to reach you.</p>
+          </fieldset>
+
+          <!-- STEP 4 -->
+          <fieldset class="form-step" data-step="4" style="border:0;padding:0;margin:0" hidden>
+            <legend class="sr-only">Step 4 of 4: Review</legend>
+            <h2 tabindex="-1">Does this look right?</h2>
+            <p class="lead">You can change anything before sending.</p>
+            <dl class="summary" id="summary"></dl>
+            <div class="choice-row">
+              <label class="choice"><input type="checkbox" id="consent"><span class="c-box"><b>It’s OK for my maker and an occupational therapist to contact me about this request</b></span></label>
+            </div>
+            <p class="form-error" id="err4" role="alert">Please check the box so your maker can contact you.</p>
+          </fieldset>
+
+          <div class="form-nav">
+            <button class="btn btn-lg btn-ghost" type="button" id="backBtn" style="visibility:hidden">Back</button>
+            <button class="btn btn-lg" type="submit" id="nextBtn">Continue</button>
+          </div>
+        </form>
+
+        <!-- SUCCESS -->
+        <div id="success" hidden tabindex="-1">
+          <div class="success-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <h2>Thank you<span id="sName"></span>. Your request is in.</h2>
+          <p class="lead">Request number <b id="sNum" style="color:var(--ink)">SYM-26-0428</b>. We’ve saved everything, so you won’t need to repeat yourself.</p>
+          <ol class="next-steps">
+            <li><span class="n">1</span><div><b>Within 2 days:</b> we match you with a community design and a student maker near you.</div></li>
+            <li><span class="n">2</span><div><b>Within a week:</b> your maker contacts you by <span id="sHow">phone</span> to talk through sizing.</div></li>
+            <li><span class="n">3</span><div><b>About 2 weeks later:</b> a prototype arrives by mail with a prepaid return label.</div></li>
+            <li><span class="n">4</span><div><b>Then:</b> you share feedback, an OT reviews the final version, and it’s yours to keep.</div></li>
+          </ol>
+          <div class="hero-actions">
+            <a class="btn btn-lg" href="designs.html">Browse designs while you wait</a>
+            <a class="btn btn-lg btn-ghost" href="index.html">Back to home</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="index.html" aria-label="Symbio home">
+          <svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true"><defs><clipPath id="lmf"><circle cx="14" cy="18" r="8"/></clipPath></defs><rect width="36" height="36" rx="10" fill="#2e2b7d"/><circle cx="14" cy="18" r="8" fill="#9edcff"/><circle cx="22" cy="18" r="8" fill="#ff9c98"/><circle cx="22" cy="18" r="8" fill="#e3a8f2" clip-path="url(#lmf)"/></svg>
+          <span class="logo-word">SYMBIO</span>
+        </a>
+        <p style="margin-top:1rem;max-width:340px">A community platform connecting people with limited hand mobility, disability hackers, and university makers.</p>
+        <div class="role-dots" aria-hidden="true"><span style="background:var(--c-user)"></span><span style="background:var(--c-symbio)"></span><span style="background:var(--c-maker)"></span><span style="background:var(--c-review)"></span><span style="background:var(--c-hacker)"></span><span style="background:var(--c-fund)"></span></div>
+      </div>
+      <div>
+        <h4>Get a tool</h4>
+        <ul><li><a href="request.html">Request a tool</a></li><li><a href="designs.html">Browse designs</a></li><li><a href="index.html#how">How it works</a></li></ul>
+      </div>
+      <div>
+        <h4>Contribute</h4>
+        <ul><li><a href="makers.html">Open requests</a></li><li><a href="makers.html#share">Share a design</a></li><li><a href="makers.html#courses">Partner a course</a></li></ul>
+      </div>
+      <div>
+        <h4>Symbio</h4>
+        <ul><li><a href="about.html">About us</a></li><li><a href="about.html#funding">Funding</a></li><li><a href="about.html#accessibility">Accessibility</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Symbio. A Technology, Accessibility &amp; Design project at Olin College of Engineering.</span>
+      <span>Designed to meet WCAG 2.1 AA · <a href="credits.html">Photo credits</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(function () {
+  const form = document.getElementById('reqForm');
+  const steps = Array.from(form.querySelectorAll('.form-step'));
+  const prog = Array.from(document.querySelectorAll('#progress li'));
+  const back = document.getElementById('backBtn'), next = document.getElementById('nextBtn');
+  let cur = 1;
+  const val = n => { const el = form.querySelector(`[name="${n}"]:checked`); return el ? el.value : ''; };
+  const vals = n => Array.from(form.querySelectorAll(`[name="${n}"]:checked`)).map(x => x.value);
+
+  /* Pre-fill from a design page */
+  const params = new URLSearchParams(location.search);
+  const des = params.get('design') && DESIGNS.find(d => d.id === params.get('design'));
+  if (des) {
+    const b = document.getElementById('designBanner');
+    b.style.display = 'flex';
+    document.getElementById('bannerTitle').textContent = des.title;
+    const img = document.getElementById('bannerImg');
+    if (des.img) img.src = des.img; else { img.src = des.photo; img.style.objectFit = 'cover'; img.style.padding = '0'; }
+    const map = { 'Personal care': 'Hair & grooming', 'Kitchen': 'Cooking & eating', 'Home': 'Around the house', 'Dressing': 'Getting dressed', 'Writing & tech': 'Writing & phones', 'Hobbies': 'Hobbies' };
+    const r = form.querySelector(`[name="category"][value="${map[des.cat]}"]`); if (r) r.checked = true;
+    document.getElementById('task').value = 'I’d like the ' + des.title.toLowerCase() + '.';
+    if (params.get('hand')) { const h = form.querySelector(`[name="hand"][value="${params.get('hand')}"]`); if (h) h.checked = true; }
+  }
+
+  /* Dictation */
+  symbioDictate(document.getElementById('dictBtn'), document.getElementById('task'), { status: document.getElementById('dictStatus'), continuous: true });
+  symbioDictate(document.getElementById('dictBtn2'), document.getElementById('tried'), { continuous: true });
+
+  /* Contact field adapts to chosen method */
+  const contact = document.getElementById('contact'), contactLbl = document.getElementById('contactLbl');
+  document.getElementById('howGroup').addEventListener('change', () => {
+    const how = val('how');
+    if (how === 'Email' || how === 'Video call') { contactLbl.textContent = 'Email address'; contact.type = 'email'; contact.autocomplete = 'email'; contact.inputMode = 'email'; }
+    else { contactLbl.textContent = 'Phone number'; contact.type = 'tel'; contact.autocomplete = 'tel'; contact.inputMode = 'tel'; }
+  });
+
+  function show(n) {
+    cur = n;
+    steps.forEach(s => s.hidden = Number(s.dataset.step) !== n);
+    prog.forEach((li, i) => {
+      li.classList.toggle('done', i + 1 < n);
+      if (i + 1 === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    });
+    back.style.visibility = n > 1 ? 'visible' : 'hidden';
+    next.textContent = n === 4 ? 'Send my request' : 'Continue';
+    if (n === 4) buildSummary();
+    form.querySelectorAll('.form-error').forEach(e => e.classList.remove('show'));
+    const h = steps[n - 1].querySelector('h2');
+    h.focus({ preventScroll: true });
+    document.querySelector('.panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function buildSummary() {
+    const rows = [
+      ['Area', val('category') || 'Not chosen', 1],
+      ['The task', document.getElementById('task').value || 'Not described', 1],
+      ['Main hand', val('hand') || 'Skipped', 2],
+      ['What makes it hard', vals('hard').join(', ') || 'Skipped', 2],
+      ['Already tried', document.getElementById('tried').value || 'Skipped', 2],
+      ['Name', document.getElementById('name').value, 3],
+      ['Contact', val('how') + ': ' + contact.value, 3],
+    ];
+    if (document.getElementById('helper').checked) rows.push(['Support', 'A family member or caregiver is helping', 3]);
+    const dl = document.getElementById('summary');
+    dl.innerHTML = '';
+    rows.forEach(([k, v, s]) => {
+      const div = document.createElement('div');
+      div.innerHTML = `<dt></dt><dd></dd><button type="button" class="linkish" data-goto="${s}">Edit <span class="sr-only"></span></button>`;
+      div.querySelector('dt').textContent = k; div.querySelector('dd').textContent = v; div.querySelector('.sr-only').textContent = k;
+      dl.appendChild(div);
+    });
+  }
+  document.getElementById('summary').addEventListener('click', e => { const b = e.target.closest('[data-goto]'); if (b) show(Number(b.dataset.goto)); });
+
+  function validate() {
+    if (cur === 1 && !val('category') && !document.getElementById('task').value.trim()) { err('err1'); return false; }
+    if (cur === 3 && (!document.getElementById('name').value.trim() || !contact.value.trim())) {
+      err('err3', !document.getElementById('name').value.trim() ? 'name' : 'contact'); return false;
+    }
+    if (cur === 4 && !document.getElementById('consent').checked) { err('err4', 'consent'); return false; }
+    return true;
+  }
+  function err(id, focusId) {
+    document.getElementById(id).classList.add('show');
+    if (focusId) document.getElementById(focusId).focus();
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!validate()) return;
+    if (cur < 4) { show(cur + 1); return; }
+    form.hidden = true;
+    document.querySelector('.progress').querySelectorAll('li').forEach(li => { li.classList.add('done'); li.removeAttribute('aria-current'); });
+    const s = document.getElementById('success');
+    document.getElementById('sName').textContent = ', ' + document.getElementById('name').value.trim();
+    document.getElementById('sHow').textContent = val('how').toLowerCase();
+    document.getElementById('sNum').textContent = 'SYM-26-' + String(Math.floor(1000 + Math.random() * 8999));
+    s.hidden = false; s.focus();
+  });
+  back.addEventListener('click', () => show(cur - 1));
+})();
+</script>
+</body>
+</html>
