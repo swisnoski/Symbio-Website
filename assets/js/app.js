@@ -9,10 +9,10 @@
     leo:    { name: 'Leo',    img: 'assets/img/p-leo.jpg',  label: 'Reviewer', tag: 'tag-review' }
   };
   const ACCOUNTS = {
-    user:     { id: 'gracie', role: 'user',     title: 'User · lost mobility in her left arm after a stroke' },
-    maker:    { id: 'trevor', role: 'maker',    title: 'Student maker · 2nd-year MechE at Olin College' },
-    designer: { id: 'river',  role: 'designer', title: 'Disability hacker · posts designs to Symbio' },
-    reviewer: { id: 'leo',    role: 'reviewer', title: 'Makerspace lead · reviews products for quality control' }
+    user:     { id: 'gracie', role: 'user',     title: '' },
+    maker:    { id: 'trevor', role: 'maker',    title: '' },
+    designer: { id: 'river',  role: 'designer', title: '' },
+    reviewer: { id: 'leo',    role: 'reviewer', title: '' }
   };
   const PASSWORD = 'demo';
 
@@ -31,13 +31,13 @@
       ] },
       review: { title: 'Quality reviews', members: ['trevor', 'leo'], msgs: [
         { sys: 'Symbio connected Trevor with Leo for quality review' },
-        { from: 'trevor', text: 'Margaret’s card holder, version 2, is ready for review.', attach: ['assets/img/designs/card-holder.jpg', 'card_holder_v2.svg'] },
+        { from: 'trevor', text: 'Margaret’s jar opener, version 2, is ready for review.', attach: ['assets/img/designs/jar-opener.jpg', 'jar_opener_v2.stl'] },
         { from: 'leo', text: 'Thanks! I’ll take a look.' }
       ] }
     }
   });
 
-  const KEY_USER = 'symbio-user', KEY_STATE = 'symbio-state';
+  const KEY_USER = 'symbio-user', KEY_STATE = 'symbio-state-v2';
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY_STATE)) || SEED(); } catch (e) { return SEED(); } };
   let state = load();
 

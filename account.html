@@ -50,7 +50,7 @@
   <section class="page-hero bg-cream" data-signed-in hidden>
     <div class="wrap acct-head">
       <img id="meImg" src="assets/img/trevor.png" alt="">
-      <div><span class="tag" id="meTag"></span><h1 id="meName" style="margin-top:.35rem">Dashboard</h1><p id="meTitle" style="margin:.25rem 0 0"></p></div>
+      <div><span class="tag" id="meTag"></span><h1 id="meName" style="margin-top:.35rem">Dashboard</h1></div>
       <button class="btn btn-ghost" type="button" id="signOut">Sign out</button>
     </div>
   </section>
@@ -60,7 +60,7 @@
       <div class="panel gate" data-signed-out hidden>
         <span class="fn-ico" style="background:var(--t-user)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg></span>
         <h2>Sign in to see your dashboard</h2>
-        <p class="lead">Your messages, requests and designs live here.</p>
+        
         <a class="btn btn-lg" href="signin.html" data-signin-link>Sign in</a>
       </div>
       <div class="dash" data-signed-in hidden>
@@ -71,7 +71,6 @@
             <ul class="acct-list" id="convs"></ul>
             <a class="btn btn-ghost" href="messages.html" style="margin-top:1rem">Open messages</a>
           </div>
-          <button class="link-btn" type="button" id="resetDemo">Reset demo data</button>
         </aside>
       </div>
     </div>
@@ -87,7 +86,7 @@
           <svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true"><defs><clipPath id="lmf"><circle cx="14" cy="18" r="8"/></clipPath></defs><rect width="36" height="36" rx="10" fill="#2e2b7d"/><circle cx="14" cy="18" r="8" fill="#9edcff"/><circle cx="22" cy="18" r="8" fill="#ff9c98"/><circle cx="22" cy="18" r="8" fill="#e3a8f2" clip-path="url(#lmf)"/></svg>
           <span class="logo-word">SYMBIO</span>
         </a>
-        <p style="margin-top:1rem;max-width:340px">Connecting people with limited hand mobility, disability hackers, and student makers.</p>
+        <p style="margin-top:1rem;max-width:340px">Everyday tools, made together.</p>
       </div>
       <div>
         <h4>Need a tool</h4>
@@ -103,8 +102,8 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; 2026 Symbio. A student project at Olin College of Engineering. <a href="about.html">About</a> · <a href="credits.html">Photo credits</a></span>
-      <span>Built toward WCAG 2.1 AA</span>
+      <span>&copy; 2026 Symbio</span>
+      <span><a href="about.html">About</a> · <a href="credits.html">Photo credits</a></span>
     </div>
   </div>
 </footer>
@@ -116,17 +115,16 @@
 (function () {
   const S = window.Symbio, me = S.user(); if (!me) return;
   const P = S.PERSON, esc = S.esc, $ = id => document.getElementById(id);
-  $('meImg').src = me.img; $('meName').textContent = me.name; $('meTitle').textContent = me.title;
-  $('meTag').textContent = me.label; $('meTag').className = 'tag ' + me.tag;
+  $('meImg').src = me.img; $('meName').textContent = me.name; $('meTag').textContent = me.label; $('meTag').className = 'tag ' + me.tag;
   document.title = me.name + '’s dashboard | Symbio';
   $('signOut').addEventListener('click', () => { S.signOut(); location.href = 'index.html'; });
-  $('resetDemo').addEventListener('click', () => { S.reset(); symbioToast('Demo data reset'); render(); });
+  if (new URLSearchParams(location.search).has('reset')) { S.reset(); history.replaceState(null, '', 'account.html'); symbioToast('Demo data reset'); }
 
   const card = (title, body, extra = '') => `<div class="card dash-card"><h2 class="dash-h" tabindex="-1">${title}</h2>${body}${extra}</div>`;
   const item = (img, title, sub, actions = '', fit = 'contain') => `<li class="proj"><img src="${img}" alt="" style="object-fit:${fit}"><div><strong>${title}</strong><span>${sub}</span>${actions}</div></li>`;
-  const V1 = 'assets/img/ring-v1-red.png', V2 = 'assets/img/ring-v2-yellow.png', CARD = 'assets/img/designs/card-holder.jpg';
+  const V1 = 'assets/img/ring-v1-red.png', V2 = 'assets/img/ring-v2-yellow.png', CARD = 'assets/img/designs/jar-opener.jpg';
   const fbText = f => f ? `Helped: ${esc(f.helped || '—')} · Fit: ${esc(f.fit || '—')} · Comfort: ${esc(f.comfort || '—')}${f.change ? ` · “${esc(f.change)}”` : ''}` : '';
-  const ringStatus = r => ({ 2: 'Version 1 is with Gracie for feedback', 3: r.note ? 'Leo asked for changes: ' + esc(r.note) : 'Gracie sent feedback. Version 2 in progress', 4: 'Version 2 is with Leo for quality review', 5: 'Approved and delivered to Gracie' })[r.stage];
+  const ringStatus = r => ({ 2: 'Version 1 with Gracie', 3: r.note ? 'Leo asked for changes: ' + esc(r.note) : 'Feedback received · version 2 in progress', 4: 'Version 2 in review', 5: 'Approved' })[r.stage];
 
   function convs() {
     $('convs').innerHTML = S.convsFor(me.id).map(([k, c]) => {
@@ -148,11 +146,10 @@
           <div class="textarea-wrap"><textarea class="textarea" id="fbChange" style="min-height:100px"></textarea><button class="dictate" type="button" id="fbMic" aria-pressed="false">Speak instead</button></div></div>
         <button class="btn btn-lg" type="submit">Send feedback and mail it back</button>
       </form>`;
-    else if (r.stage === 3) action = `<p class="dash-status">Thanks! Trevor is making version 2 from your feedback.</p><p class="dash-sub">${fbText(r.feedback)}</p>`;
-    else if (r.stage === 4) action = `<p class="dash-status">Version 2 is with Leo, a reviewer, for a quality check.</p>`;
-    else action = `<div class="done-row"><img src="${V2}" alt=""><p class="dash-status">Approved! Version 2 is on its way. It’s yours to keep.</p></div>`;
-    return card('My request: tying my hair with one arm', track + action) +
-      card('Need something else?', '<p class="dash-sub">Describe another task that’s hard, and we’ll find the people to help.</p>', '<a class="btn" href="request.html">Request a tool</a>');
+    else if (r.stage === 3) action = `<p class="dash-status">Trevor is making version 2.</p><p class="dash-sub">${fbText(r.feedback)}</p>`;
+    else if (r.stage === 4) action = `<p class="dash-status">Version 2 is in quality review.</p>`;
+    else action = `<div class="done-row"><img src="${V2}" alt=""><p class="dash-status">Approved. Version 2 is on its way to you.</p></div>`;
+    return card('My request: hair-tie ring', track + action, '<a class="btn btn-ghost" href="request.html" style="margin-top:1.25rem">Request another tool</a>');
   }
 
   function makerView(st) {
@@ -160,22 +157,22 @@
     let ringAct = '';
     if (r.stage === 3) ringAct = `${r.feedback ? `<span class="dash-sub">Gracie’s feedback: ${fbText(r.feedback)}</span>` : ''}<button class="btn btn-sm" type="button" data-act="sendRing">Send version 2 for review</button>`;
     let cardAct = c.status === 'changes' ? '<button class="btn btn-sm" type="button" data-act="resubmitCard">Resubmit for review</button>' : '';
-    const cardStatus = { review: 'With Leo for quality review', changes: 'Leo asked for changes: ' + esc(c.note || 'see messages'), approved: 'Approved and delivered to Margaret' }[c.status];
+    const cardStatus = { review: 'In review', changes: 'Leo asked for changes: ' + esc(c.note || 'see messages'), approved: 'Approved' }[c.status];
     const mine = st.claimed.filter(x => x.by === me.id);
     const projects = '<ul class="acct-list">' +
       item(r.stage >= 4 ? V2 : V1, 'Gracie’s hair-tie ring', ringStatus(r), ringAct) +
-      item(CARD, 'Margaret’s card holder', cardStatus, cardAct, 'cover') +
-      mine.map(x => item(x.img, esc(x.title), esc(x.name) + ' · Claimed. Say hello to get started', '', 'cover')).join('') + '</ul>';
+      item(CARD, 'Margaret’s jar opener', cardStatus, cardAct, 'cover') +
+      mine.map(x => item(x.img, esc(x.title), esc(x.name) + ' · Claimed', '', 'cover')).join('') + '</ul>';
     return card('My projects', projects, '<a class="btn btn-ghost" href="makers.html" style="margin-top:1rem">Find more requests</a>');
   }
 
   function designerView(st) {
     const r = st.ring;
     const mine = DESIGNS.filter(d => d.by === 'river').map(d => item(d.img || d.photo, `<a href="design.html?id=${d.id}">${esc(d.title)}</a>`,
-      d.id === 'hair-tie-ring' ? 'Being adapted by Trevor for Gracie · ' + ringStatus(r) : 'Posted to Symbio', '', d.img ? 'contain' : 'cover')).join('');
+      d.id === 'hair-tie-ring' ? 'Adapted by Trevor for Gracie' : 'Posted', '', d.img ? 'contain' : 'cover')).join('');
     const posted = st.designs.filter(d => d.by === me.id).map(d => item(V1, esc(d.name), 'Posted ' + esc(d.date))).join('');
-    const back = r.stage >= 4 ? '<ul class="acct-list">' + item(V2, 'Hair-tie ring, version 2', 'From Trevor · updated from Gracie’s feedback') + '</ul>'
-      : '<p class="dash-sub">When a maker changes one of your designs, their version shows up here.</p>';
+    const back = r.stage >= 4 ? '<ul class="acct-list">' + item(V2, 'Hair-tie ring, version 2', 'From Trevor') + '</ul>'
+      : '<p class="dash-sub">No changes yet.</p>';
     return card('My designs', '<ul class="acct-list">' + posted + mine + '</ul>', '<a class="btn" href="share.html" style="margin-top:1rem">Share a design</a>') + card('Changes shared back', back);
   }
 
@@ -185,12 +182,12 @@
       <div class="btn-row"><button class="btn btn-sm" type="button" data-act="approve" data-k="${k}">Approve</button><button class="btn btn-sm btn-ghost" type="button" data-act="changes" data-k="${k}">Request changes</button></div>`;
     if (r.stage === 4) q.push(item(V2, 'Gracie’s hair-tie ring · version 2', 'Built by Trevor', actions('ring')));
     if (r.stage === 5) done.push(item(V2, 'Gracie’s hair-tie ring · version 2', 'Approved'));
-    if (c.status === 'review') q.push(item(CARD, 'Margaret’s card holder · version 2', 'Built by Trevor', actions('card'), 'cover'));
-    else done.push(item(CARD, 'Margaret’s card holder', c.status === 'approved' ? 'Approved' : 'Changes requested', '', 'cover'));
+    if (c.status === 'review') q.push(item(CARD, 'Margaret’s jar opener · version 2', 'Built by Trevor', actions('card'), 'cover'));
+    else done.push(item(CARD, 'Margaret’s jar opener', c.status === 'approved' ? 'Approved' : 'Changes requested', '', 'cover'));
     const mine = st.claimed.filter(x => x.by === me.id).map(x => item(x.img, esc(x.title), esc(x.name) + ' · Claimed for your makerspace', '', 'cover')).join('');
     return card('Review queue', q.length ? '<ul class="acct-list">' + q.join('') + '</ul>' : '<p class="dash-sub">Nothing waiting for review.</p>') +
       (done.length ? card('Reviewed', '<ul class="acct-list">' + done.join('') + '</ul>') : '') +
-      card('Makerspace requests', mine ? '<ul class="acct-list">' + mine + '</ul>' : '<p class="dash-sub">Makerspaces can claim open requests too.</p>', '<a class="btn btn-ghost" href="makers.html" style="margin-top:1rem">See open requests</a>');
+      card('Makerspace requests', mine ? '<ul class="acct-list">' + mine + '</ul>' : '<p class="dash-sub">No claimed requests yet.</p>', '<a class="btn btn-ghost" href="makers.html" style="margin-top:1rem">See open requests</a>');
   }
 
   function render() {
@@ -220,20 +217,20 @@
     const st = S.state(), a = b.dataset.act, k = b.dataset.k;
     if (a === 'sendRing') {
       st.ring.stage = 4;
-      S.post('ring', 'trevor', 'Version 2 is ready, updated from Gracie’s feedback. Sending it to a reviewer for a quality check.', ['assets/img/ring-v2-yellow.png', 'ring_v2.stl']);
+      S.post('ring', 'trevor', 'Version 2 is ready. Sending it for review.', ['assets/img/ring-v2-yellow.png', 'ring_v2.stl']);
       S.post('review', 'trevor', 'Gracie’s hair-tie ring, version 2, is ready for review.', ['assets/img/ring-v2-yellow.png', 'ring_v2.stl']);
       return done('Sent to Leo for review');
     }
-    if (a === 'resubmitCard') { st.card.status = 'review'; S.post('review', 'trevor', 'I updated Margaret’s card holder. Ready for another look.'); return done('Resubmitted for review'); }
+    if (a === 'resubmitCard') { st.card.status = 'review'; S.post('review', 'trevor', 'Updated Margaret’s jar opener. Ready for another look.'); return done('Resubmitted for review'); }
     const note = ($('note-' + k) || {}).value ? $('note-' + k).value.trim() : '';
-    const name = k === 'ring' ? 'Gracie’s hair-tie ring' : 'Margaret’s card holder';
+    const name = k === 'ring' ? 'Gracie’s hair-tie ring' : 'Margaret’s jar opener';
     if (a === 'approve') {
-      if (k === 'ring') { st.ring.stage = 5; S.note('ring', 'Leo approved version 2 for quality. It’s Gracie’s to keep.'); } else st.card.status = 'approved';
+      if (k === 'ring') { st.ring.stage = 5; S.note('ring', 'Version 2 approved'); } else st.card.status = 'approved';
       S.post('review', 'leo', `Approved ${name}.${note ? ' ' + note : ''}`);
       return done('Approved');
     }
     if (a === 'changes') {
-      if (k === 'ring') { st.ring.stage = 3; st.ring.note = note || 'see messages'; S.note('ring', 'Leo asked for changes to version 2.'); }
+      if (k === 'ring') { st.ring.stage = 3; st.ring.note = note || 'see messages'; S.note('ring', 'Changes requested on version 2'); }
       else { st.card.status = 'changes'; st.card.note = note; }
       S.post('review', 'leo', `Requested changes on ${name}.${note ? ' ' + note : ''}`);
       return done('Changes requested');
