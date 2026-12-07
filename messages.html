@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Messages | Symbio</title>
-  <meta name="description" content="Talk with users and disability hackers inside Symbio.">
+  <meta name="description" content="Talk with users, makers, designers and reviewers inside Symbio.">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rubik:wght@500;600;700&family=Rubik+Mono+One&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261207">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%2317154a'/%3E%3Ccircle cx='14' cy='18' r='8' fill='%239edcff'/%3E%3Ccircle cx='22' cy='18' r='8' fill='%23ff9c98'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -17,7 +17,6 @@
 
 <div class="utility">
   <div class="wrap">
-    <p><b>Student prototype.</b> People, requests and sponsors shown on this site are examples.</p>
     <div class="tools" role="group" aria-label="Accessibility options">
       <button class="util-btn" type="button" data-a11y="text" aria-pressed="false"><b aria-hidden="true">A+</b> <span class="lbl">Larger text</span></button>
       <button class="util-btn" type="button" data-a11y="contrast" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor"/></svg> High contrast</button>
@@ -52,7 +51,7 @@
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Messages</span></nav>
       <h1>Messages</h1>
-      <p class="lead">Talk with the user and the original designer in one place.</p>
+      <p class="lead">Talk with everyone working on a tool, in one place.</p>
     </div>
   </section>
 
@@ -61,39 +60,25 @@
       <div class="panel gate" data-signed-out hidden>
         <span class="fn-ico" style="background:var(--t-user)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span>
         <h2>Sign in to see your messages</h2>
-        <p class="lead">Your conversations with users and designers live here.</p>
+        <p class="lead">Your conversations with users, makers, designers and reviewers live here.</p>
         <a class="btn btn-lg" href="signin.html" data-signin-link>Sign in</a>
       </div>
-    </div>
-    <div class="wrap msg-layout" data-signed-in hidden>
-      <div class="chat chat-page" aria-label="Conversation">
-        <div class="chat-head">
-          <div class="faces"><img src="assets/img/gracie.png" alt=""><img src="assets/img/river.png" alt=""><img src="assets/img/trevor.png" alt=""></div>
-          <div style="flex:1;min-width:0"><strong>Gracie’s hair-tie ring</strong><span>Gracie · River · you (Trevor)</span></div>
+      <div class="inbox" data-signed-in hidden>
+        <nav class="conv-list" aria-label="Conversations" id="convList"></nav>
+        <div class="chat chat-page" aria-labelledby="convTitle">
+          <div class="chat-head">
+            <div class="faces" id="convFaces"></div>
+            <div style="flex:1;min-width:0"><strong id="convTitle"></strong><span id="convWho"></span></div>
+          </div>
+          <div class="chat-body" id="chatBody" role="log" aria-live="polite" tabindex="0" aria-label="Messages"></div>
+          <form class="chat-input" id="chatForm">
+            <label class="sr-only" for="chatMsg">Message</label>
+            <input id="chatMsg" placeholder="Write a message…" autocomplete="off">
+            <button type="button" class="mic" id="chatMic" aria-label="Speak a message" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg></button>
+            <button type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
+          </form>
         </div>
-        <div class="chat-body" id="chatBody" role="log" aria-live="polite" tabindex="0" aria-label="Messages">
-          <p class="system-note">Symbio connected you with Gracie and River</p>
-          <div class="msg"><img src="assets/img/gracie.png" alt=""><div class="bubble"><b>Gracie</b>Hi Trevor! I can’t hold a hair tie open while I pull my hair through with one hand.</div></div>
-          <div class="msg me"><img src="assets/img/trevor.png" alt=""><div class="bubble"><b>You</b>River’s ring looks like a great start. Could we meet over Zoom so I can fit it to you?</div></div>
-          <div class="msg"><img src="assets/img/river.png" alt=""><div class="bubble"><b>River · designer</b>Happy to help. Share what you change and I’ll add it to the design page.</div></div>
-          <div class="msg me"><img src="assets/img/trevor.png" alt=""><div class="bubble"><b>You</b>Version 1 is in the mail!<span class="attach"><img src="assets/img/ring-v1-red.png" alt="">ring_v1.stl</span></div></div>
-          <div class="msg"><img src="assets/img/gracie.png" alt=""><div class="bubble"><b>Gracie</b>I tried it. Sending it back with my feedback.</div></div>
-        </div>
-        <form class="chat-input" id="chatForm">
-          <label class="sr-only" for="chatMsg">Message</label>
-          <input id="chatMsg" placeholder="Write a message…" autocomplete="off">
-          <button type="button" class="mic" id="chatMic" aria-label="Speak a message" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg></button>
-          <button type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
-        </form>
       </div>
-      <aside class="card" aria-labelledby="peopleTitle">
-        <h2 id="peopleTitle" style="font-size:1.15rem">In this conversation</h2>
-        <div class="people-row" style="margin-top:1rem">
-          <div class="pr"><img src="assets/img/gracie.png" alt=""><div><strong>Gracie</strong><span>Requested the tool</span></div><span class="tag tag-user">User</span></div>
-          <div class="pr"><img src="assets/img/river.png" alt=""><div><strong>River</strong><span>Original designer</span></div><span class="tag tag-hacker">Hacker</span></div>
-          <div class="pr"><img src="assets/img/trevor.png" alt=""><div><strong>Trevor (you)</strong><span>Student maker</span></div><span class="tag tag-maker">Maker</span></div>
-        </div>
-      </aside>
     </div>
   </section>
 
@@ -119,7 +104,7 @@
       </div>
       <div>
         <h4>Account</h4>
-        <ul><li><a href="account.html">My account</a></li><li><a href="share.html">Share a design</a></li></ul>
+        <ul><li><a href="account.html">My dashboard</a></li><li><a href="share.html">Share a design</a></li></ul>
       </div>
     </div>
     <div class="footer-bottom">
@@ -129,27 +114,46 @@
   </div>
 </footer>
 
-<script src="assets/js/data.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/data.js?v=20261207"></script>
+<script src="assets/js/main.js?v=20261207"></script>
+<script src="assets/js/app.js?v=20261207"></script>
 <script>
 (function () {
-  const body = document.getElementById('chatBody'), inp = document.getElementById('chatMsg');
-  const A = window.symbioAuth;
-  function add(txt) {
-    const m = document.createElement('div'); m.className = 'msg me';
-    m.innerHTML = '<img src="assets/img/trevor.png" alt=""><div class="bubble"><b>You</b><span></span></div>';
-    m.querySelector('span').textContent = txt;
-    body.appendChild(m);
+  const S = window.Symbio, me = S.user(); if (!me) return;
+  const P = S.PERSON, esc = S.esc, $ = id => document.getElementById(id);
+  const convs = S.convsFor(me.id);
+  let cur = new URLSearchParams(location.search).get('c');
+  if (!convs.some(([k]) => k === cur)) cur = convs[0][0];
+  function last(c) { const m = c.msgs.filter(x => x.from).slice(-1)[0]; return m ? (m.from === me.id ? 'You' : P[m.from].name) + ': ' + m.text : ''; }
+  function list() {
+    $('convList').innerHTML = convs.map(([k, c]) => `<button type="button" class="conv" data-c="${k}" aria-current="${k === cur}">
+      <span class="faces">${c.members.filter(m => m !== me.id).map(m => `<img src="${P[m].img}" alt="">`).join('')}</span>
+      <span class="conv-txt"><strong>${esc(c.title)}</strong><span>${esc(last(c))}</span></span></button>`).join('');
   }
-  A.store.get('chat', []).forEach(add);
-  body.scrollTop = body.scrollHeight;
-  symbioDictate(document.getElementById('chatMic'), inp, { replace: true });
-  document.getElementById('chatForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const txt = inp.value.trim(); if (!txt) return;
-    add(txt); A.store.set('chat', A.store.get('chat', []).concat(txt));
-    inp.value = ''; body.scrollTop = body.scrollHeight;
+  function thread() {
+    const c = S.state().convs[cur];
+    $('convTitle').textContent = c.title;
+    $('convWho').textContent = c.members.map(m => m === me.id ? 'you' : P[m].name + ' (' + P[m].label.toLowerCase() + ')').join(' · ');
+    $('convFaces').innerHTML = c.members.map(m => `<img src="${P[m].img}" alt="">`).join('');
+    $('chatBody').innerHTML = c.msgs.map(m => {
+      if (m.sys) return `<p class="system-note">${esc(m.sys)}</p>`;
+      const mine = m.from === me.id, p = P[m.from];
+      const att = m.attach ? `<span class="attach"><img src="${m.attach[0]}" alt="">${esc(m.attach[1])}</span>` : '';
+      return `<div class="msg${mine ? ' me' : ''}"><img src="${p.img}" alt=""><div class="bubble"><b>${mine ? 'You' : esc(p.name) + ' · ' + p.label.toLowerCase()}</b>${esc(m.text)}${att}</div></div>`;
+    }).join('');
+    $('chatBody').scrollTop = $('chatBody').scrollHeight;
+  }
+  $('convList').addEventListener('click', e => {
+    const b = e.target.closest('[data-c]'); if (!b) return;
+    cur = b.dataset.c; history.replaceState(null, '', '?c=' + cur); list(); thread();
   });
+  symbioDictate($('chatMic'), $('chatMsg'), { replace: true });
+  $('chatForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const t = $('chatMsg').value.trim(); if (!t) return;
+    S.post(cur, me.id, t); $('chatMsg').value = ''; list(); thread();
+  });
+  list(); thread();
 })();
 </script>
 </body>

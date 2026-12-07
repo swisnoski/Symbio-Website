@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rubik:wght@500;600;700&family=Rubik+Mono+One&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261207">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%2317154a'/%3E%3Ccircle cx='14' cy='18' r='8' fill='%239edcff'/%3E%3Ccircle cx='22' cy='18' r='8' fill='%23ff9c98'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -17,7 +17,6 @@
 
 <div class="utility">
   <div class="wrap">
-    <p><b>Student prototype.</b> People, requests and sponsors shown on this site are examples.</p>
     <div class="tools" role="group" aria-label="Accessibility options">
       <button class="util-btn" type="button" data-a11y="text" aria-pressed="false"><b aria-hidden="true">A+</b> <span class="lbl">Larger text</span></button>
       <button class="util-btn" type="button" data-a11y="contrast" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor"/></svg> High contrast</button>
@@ -62,7 +61,6 @@
         <button class="chip-btn" type="button" data-skill="all" aria-pressed="true">All skills</button>
         <button class="chip-btn" type="button" data-skill="3D printing" aria-pressed="false">3D printing</button>
         <button class="chip-btn" type="button" data-skill="Sewing" aria-pressed="false">Sewing</button>
-        <button class="chip-btn" type="button" data-skill="Laser cutting" aria-pressed="false">Laser cutting</button>
       </div>
       <p class="results-line" id="boardCount" aria-live="polite"></p>
       <div class="request-list" id="requests"></div>
@@ -91,7 +89,7 @@
       </div>
       <div>
         <h4>Account</h4>
-        <ul><li><a href="account.html">My account</a></li><li><a href="share.html">Share a design</a></li></ul>
+        <ul><li><a href="account.html">My dashboard</a></li><li><a href="share.html">Share a design</a></li></ul>
       </div>
     </div>
     <div class="footer-bottom">
@@ -101,32 +99,32 @@
   </div>
 </footer>
 
-<script src="assets/js/data.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/data.js?v=20261207"></script>
+<script src="assets/js/main.js?v=20261207"></script>
+<script src="assets/js/app.js?v=20261207"></script>
 <script>
 (function () {
+  const S = window.Symbio;
   const REQS = [
     { img: 'assets/img/p-robert.jpg', name: 'Robert', title: 'Turning the key in my front-door lock', body: 'Pinching and twisting a small key is painful.', skills: ['3D printing'], base: 'Paddle key turner' },
     { img: 'assets/img/p-claire.jpg', name: 'Claire', title: 'Eating out without my own utensils', body: 'I want something compact that grips any restaurant fork or spoon.', skills: ['3D printing', 'Sewing'], base: 'Adjustable utensil cuff' },
-    { img: 'assets/img/p-margaret.jpg', name: 'Margaret', title: 'Holding cards at bridge night', body: 'My fingers cramp after a few hands.', skills: ['Laser cutting'], base: 'Playing card holder' },
     { img: 'assets/img/p-dev.jpg', name: 'Dev', title: 'Using my phone without mis-tapping', body: 'I hit the wrong buttons when texting and calling.', skills: ['3D printing'], base: 'Hands-free phone stand' },
     { img: 'assets/img/p-joan.jpg', name: 'Joan', title: 'Pulling on compression socks', body: 'Limited reach and a weak grip make this hard every morning.', skills: ['Sewing'], base: 'New design' },
     { img: 'assets/img/p-luis.jpg', name: 'Luis', title: 'Opening child-proof pill bottles', body: 'Every cap is a fight with one working hand.', skills: ['3D printing'], base: 'Multi-size cap opener' }
   ];
   const list = document.getElementById('requests'), count = document.getElementById('boardCount');
   let skill = 'all';
-  const A = window.symbioAuth;
-  const claimed = new Set(A.store.get('claimed', []));
+  const isClaimed = i => S.state().claimed.some(c => c.i === i);
   function render() {
     const items = REQS.filter(r => skill === 'all' || r.skills.includes(skill));
     list.innerHTML = items.map(r => {
-      const id = REQS.indexOf(r), on = claimed.has(id);
+      const id = REQS.indexOf(r), on = isClaimed(id);
       return `<article class="request-card${on ? ' claimed' : ''}">
         <img class="rc-avatar" src="${r.img}" alt="">
         <div><h3>${r.title}</h3><div class="rc-who">${r.name}</div><p>${r.body}</p>
           <div class="rc-tags">${r.skills.map(s => `<span class="tag tag-maker">${s}</span>`).join('')}<span class="tag tag-hacker">Starts from: ${r.base}</span></div></div>
         <div class="rc-side"><button class="btn btn-sm btn-claim" type="button" data-id="${id}" aria-pressed="${on}">${on ? 'Claimed' : 'Claim request'}<span class="sr-only">: ${r.title}</span></button>
-          ${on ? `<a class="btn btn-sm btn-ghost" href="messages.html">Message ${r.name}</a>` : ''}</div>
+          ${on ? '<a class="btn btn-sm btn-ghost" href="account.html">Go to dashboard</a>' : ''}</div>
       </article>`;
     }).join('');
     count.textContent = `${items.length} open request${items.length === 1 ? '' : 's'}`;
@@ -139,13 +137,13 @@
   });
   list.addEventListener('click', e => {
     const b = e.target.closest('.btn-claim'); if (!b) return;
-    const id = Number(b.dataset.id), r = REQS[id];
-    if (!A.user()) { location.href = A.requireUrl('makers.html'); return; }
-    if (claimed.has(id)) { claimed.delete(id); symbioToast('Released ' + r.name + '’s request'); }
-    else { claimed.add(id); symbioToast('You claimed ' + r.name + '’s request. You can now message them.'); }
-    A.store.set('claimed', [...claimed]);
-    A.store.set('claimedInfo', [...claimed].map(i => ({ title: REQS[i].title, name: REQS[i].name, img: REQS[i].img })));
-    render();
+    const me = S.user();
+    if (!me) { location.href = S.signInUrl('makers.html'); return; }
+    if (me.role !== 'maker' && me.role !== 'reviewer') { symbioToast('Only student makers and makerspaces can claim requests.'); return; }
+    const id = Number(b.dataset.id), r = REQS[id], st = S.state();
+    if (isClaimed(id)) { st.claimed = st.claimed.filter(c => c.i !== id); symbioToast('Released ' + r.name + '’s request'); }
+    else { st.claimed.push({ i: id, by: me.id, title: r.title, name: r.name, img: r.img }); symbioToast('You claimed ' + r.name + '’s request. It’s on your dashboard.'); }
+    S.save(); render();
     const again = list.querySelector(`.btn-claim[data-id="${id}"]`); if (again) again.focus();
   });
   render();

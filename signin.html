@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rubik:wght@500;600;700&family=Rubik+Mono+One&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261207">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%2317154a'/%3E%3Ccircle cx='14' cy='18' r='8' fill='%239edcff'/%3E%3Ccircle cx='22' cy='18' r='8' fill='%23ff9c98'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -17,7 +17,6 @@
 
 <div class="utility">
   <div class="wrap">
-    <p><b>Student prototype.</b> People, requests and sponsors shown on this site are examples.</p>
     <div class="tools" role="group" aria-label="Accessibility options">
       <button class="util-btn" type="button" data-a11y="text" aria-pressed="false"><b aria-hidden="true">A+</b> <span class="lbl">Larger text</span></button>
       <button class="util-btn" type="button" data-a11y="contrast" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor"/></svg> High contrast</button>
@@ -52,7 +51,7 @@
     <div class="wrap">
       <div class="panel signin-box">
         <h1 style="font-size:2rem">Sign in</h1>
-        <p class="lead" style="margin-bottom:1.25rem">See your messages, requests and designs.</p>
+        <p class="lead" style="margin-bottom:1.5rem">Go to your dashboard, messages and projects.</p>
         <form id="signinForm" novalidate>
           <div class="field"><label for="user">Username</label><input class="input" id="user" name="username" autocomplete="username" autocapitalize="none" required></div>
           <div class="field"><label for="pass">Password</label><input class="input" id="pass" name="password" type="password" autocomplete="current-password" required></div>
@@ -85,7 +84,7 @@
       </div>
       <div>
         <h4>Account</h4>
-        <ul><li><a href="account.html">My account</a></li><li><a href="share.html">Share a design</a></li></ul>
+        <ul><li><a href="account.html">My dashboard</a></li><li><a href="share.html">Share a design</a></li></ul>
       </div>
     </div>
     <div class="footer-bottom">
@@ -95,18 +94,19 @@
   </div>
 </footer>
 
-<script src="assets/js/data.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/data.js?v=20261207"></script>
+<script src="assets/js/main.js?v=20261207"></script>
+<script src="assets/js/app.js?v=20261207"></script>
 <script>
 (function () {
-  const A = window.symbioAuth, f = document.getElementById('signinForm'), err = document.getElementById('signinErr');
-  const nextParam = new URLSearchParams(location.search).get('next') || '';
-  const next = /^[a-z-]+\.html$/.test(nextParam) && nextParam !== 'signin.html' ? nextParam : 'account.html';
-  if (A.user()) { location.replace(next); return; }
+  const S = window.Symbio, f = document.getElementById('signinForm'), err = document.getElementById('signinErr');
+  const p = new URLSearchParams(location.search).get('next') || '';
+  const next = /^[a-z-]+\.html$/.test(p) && p !== 'signin.html' ? p : 'account.html';
+  if (S.user()) { location.replace(next); return; }
   document.getElementById('user').focus();
   f.addEventListener('submit', e => {
     e.preventDefault();
-    if (A.signIn(document.getElementById('user').value, document.getElementById('pass').value)) location.href = next;
+    if (S.signIn(document.getElementById('user').value, document.getElementById('pass').value)) location.href = next;
     else { err.classList.add('show'); document.getElementById('pass').select(); }
   });
 })();

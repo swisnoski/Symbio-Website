@@ -7,7 +7,7 @@ const PEOPLE = {
   marcus:  { name: 'Marcus T.', role: 'Disability hacker', img: 'assets/img/p-marcus.jpg' },
   priya:   { name: 'Priya S.', role: 'Disability hacker', img: 'assets/img/p-priya.jpg' },
   trevor:  { name: 'Trevor',  role: 'Student maker, Olin', img: 'assets/img/trevor.png' },
-  leo:     { name: 'Leo M.',  role: 'Disability hacker', img: 'assets/img/p-leo.jpg' }
+  leo:     { name: 'Leo M.',  role: 'Makerspace lead', img: 'assets/img/p-leo.jpg' }
 };
 
 const DESIGNS = [
@@ -19,10 +19,10 @@ const DESIGNS = [
   { id: 'card-holder', title: 'Playing card holder', cat: 'Hobbies', desc: 'A weighted stand with slots that holds your cards upright, so you can play bridge, rummy, or poker hands-free.', photo: 'assets/img/designs/card-holder.jpg', tint: '--t-review', by: 'marcus', featured: true, tags: 'cards game hobby bridge hold' },
   { id: 'utensil-cuff', title: 'Adjustable utensil cuff', cat: 'Kitchen', desc: 'A soft strap around the palm with a pocket that holds a fork or spoon, for people without a full grip.', photo: 'assets/img/designs/utensil-cuff.jpg', tint: '--t-hacker', by: 'priya', featured: true, tags: 'eat fork spoon dining restaurant limb difference cuff' },
   { id: 'lever-extender', title: 'Doorknob-to-lever converter', cat: 'Home', desc: 'Fits over a round doorknob and turns it into a lever, so doors open with a forearm or elbow push.', photo: 'assets/img/designs/lever-extender.jpg', tint: '--t-maker', by: 'river', featured: true, tags: 'door handle knob lever open elbow push' },
-  { id: 'phone-stand', title: 'Hands-free phone stand', cat: 'Writing & tech', desc: 'A laser-cut stand holds your phone upright at an easy angle, so you can tap, call and video-chat without gripping it.', photo: 'assets/img/designs/phone-stand.jpg', tint: '--t-review', by: 'leo', featured: false, tags: 'phone tablet stylus tap screen' },
+  { id: 'phone-stand', title: 'Hands-free phone stand', cat: 'Writing & tech', desc: 'A laser-cut stand holds your phone upright at an easy angle, so you can tap, call and video-chat without gripping it.', photo: 'assets/img/designs/phone-stand.jpg', tint: '--t-review', by: 'marcus', featured: false, tags: 'phone tablet stylus tap screen' },
   { id: 'zipper-pull', title: 'Big-loop zipper pull', cat: 'Dressing', desc: 'A large ring that clips onto any zipper tab, so you can zip up with a hook of one finger.', photo: 'assets/img/designs/zipper-pull.jpg', tint: '--t-symbio', by: 'dana', featured: false, tags: 'zip jacket zipper coat dressing' },
   { id: 'cutting-board', title: 'One-hand rocker knife', cat: 'Kitchen', desc: 'A curved blade with a handle on top. Rock it back and forth to chop food one-handed, with no sawing.', photo: 'assets/img/designs/cutting-board.jpg', tint: '--t-review', by: 'marcus', featured: false, tags: 'cut chop knife rocker food one hand stroke' },
-  { id: 'pill-opener', title: 'Multi-size cap opener', cat: 'Personal care', desc: 'A long, ridged handle with stepped rings that grip pill-bottle and jar caps, giving you leverage without a tight pinch.', photo: 'assets/img/designs/pill-opener.jpg', tint: '--t-maker', by: 'leo', featured: false, tags: 'pill medicine bottle cap jar open arthritis' },
+  { id: 'pill-opener', title: 'Multi-size cap opener', cat: 'Personal care', desc: 'A long, ridged handle with stepped rings that grip pill-bottle and jar caps, giving you leverage without a tight pinch.', photo: 'assets/img/designs/pill-opener.jpg', tint: '--t-maker', by: 'dana', featured: false, tags: 'pill medicine bottle cap jar open arthritis' },
   { id: 'aac-guide', title: 'Tactile AAC touch guide', cat: 'Writing & tech', desc: 'A sturdy picture-button board with raised edges between buttons, so each one can be found and pressed by touch.', photo: 'assets/img/designs/aac-guide.jpg', tint: '--t-hacker', by: 'priya', featured: false, tags: 'aac communication tablet tactile blind deafblind grid' },
   { id: 'claw-clip', title: 'Long-handled reacher', cat: 'Home', desc: 'A lightweight grabber with a trigger handle for reaching high shelves or the floor without bending or a tight grip.', photo: 'assets/img/designs/claw-clip.jpg', tint: '--t-symbio', by: 'river', featured: false, tags: 'reach grab shelf floor pick up reacher grabber' }
 ];
