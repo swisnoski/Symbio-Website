@@ -111,12 +111,8 @@
     const media = d.img
       ? `<img class="product" src="${d.img}" alt="">`
       : `<img class="cover" src="${d.photo}" alt="" loading="lazy">`;
-    return `<article class="design-card" data-cat="${d.cat}" data-reviewed="${d.reviewed}">
+    return `<article class="design-card" data-cat="${d.cat}">
       <div class="dc-media${d.photo ? ' is-photo' : ''}" style="background:var(${d.tint})">
-        <div class="dc-badges">
-          ${d.reviewed ? `<span class="badge-review">${ICONS.shield} OT reviewed</span>` : '<span></span>'}
-          <span class="badge-review" style="font-weight:500">${d.cost}</span>
-        </div>
         ${media}
       </div>
       <div class="dc-body">
@@ -124,15 +120,14 @@
         <h3><a href="design.html?id=${d.id}">${d.title}</a></h3>
         <p>${d.desc}</p>
         <div class="dc-meta">
-          <span class="by"><img src="${p.img}" alt="" style="object-position:top"> <span>by <b>${p.name}</b></span></span>
-          <span class="mini-stat">${ICONS.box} ${d.builds} built</span>
+          <span class="by"><img src="${p.img}" alt="" style="object-position:top"> <span>Designed by <b>${p.name}</b></span></span>
         </div>
       </div>
     </article>`;
   };
 
   document.querySelectorAll('[data-featured-designs]').forEach(el => {
-    el.innerHTML = DESIGNS.filter(d => d.featured).slice(0, 6).map(renderDesignCard).join('');
+    el.innerHTML = DESIGNS.filter(d => d.featured).slice(0, 3).map(renderDesignCard).join('');
   });
 
   /* ---------- Reveal on scroll ---------- */

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Browse designs | Symbio</title>
-  <meta name="description" content="Search open-source assistive tool designs from disability hackers, ready to be customized and built by student makers.">
+  <title>Designs | Symbio</title>
+  <meta name="description" content="Browse community designs posted by disability hackers.">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
 
 <div class="utility">
   <div class="wrap">
-    <p>Custom tools for people with limited hand mobility. Built by students, reviewed by occupational therapists.</p>
+    <p><b>Student prototype.</b> People, requests and sponsors shown on this site are examples.</p>
     <div class="tools" role="group" aria-label="Accessibility options">
       <button class="util-btn" type="button" data-a11y="text" aria-pressed="false"><b aria-hidden="true">A+</b> <span class="lbl">Larger text</span></button>
       <button class="util-btn" type="button" data-a11y="contrast" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor"/></svg> High contrast</button>
@@ -37,19 +37,22 @@
     </button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="index.html#how">How it works</a>
-      <a href="designs.html" aria-current="page">Browse designs</a>
+      <a href="designs.html" aria-current="page">Designs</a>
       <a href="makers.html">For makers</a>
+      <a href="my-tool.html">My tool</a>
       <a href="about.html">About</a>
       <a class="btn btn-sm" href="request.html">Request a tool</a>
     </nav>
   </div>
 </header>
+
 <main id="main">
+
   <section class="page-hero bg-cream">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Designs</span></nav>
-      <h1>Community designs, ready to fit you</h1>
-      <p class="lead">Every design here was created by someone who lives with the problem. Request one as-is, or ask a maker to adjust the size, grip or material for you.</p>
+      <h1>Community designs</h1>
+      <p class="lead">Solutions posted by disability hackers. Request one, and a student maker can adjust it for you.</p>
     </div>
   </section>
 
@@ -60,47 +63,23 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <label class="sr-only" for="q">Search designs</label>
           <input id="q" type="search" placeholder="Search by task, like “open jars” or “tie hair”" autocomplete="off">
-          <button class="mic-btn" type="button" id="qMic" aria-label="Search by voice" aria-pressed="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg>
-          </button>
+          <button class="mic-btn" type="button" id="qMic" aria-label="Search by voice" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg></button>
         </div>
-        <label class="sr-only" for="sort">Sort designs</label>
-        <select class="select" id="sort">
-          <option value="builds">Most built</option>
-          <option value="az">A to Z</option>
-          <option value="reviewed">OT reviewed first</option>
-        </select>
-        <button class="chip-btn" type="button" id="onlyReviewed" aria-pressed="false" style="min-height:54px">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-          OT reviewed only
-        </button>
       </div>
-
       <div class="chips" role="group" aria-label="Filter by category" id="cats"></div>
       <p class="results-line" id="results" aria-live="polite"></p>
       <div class="design-grid" id="grid"></div>
       <div class="empty" id="empty">
         <h3>No designs match yet</h3>
-        <p>That might mean you’re the first to ask. A maker can design something new for you.</p>
+        <p>You might be the first to ask. A maker can design something new for you.</p>
         <a class="btn" href="request.html">Request a custom tool</a>
       </div>
+      <p class="note" style="margin-top:2rem">Designs and designer names are examples for this prototype.</p>
     </div>
   </section>
 
-  <section style="padding-top:0">
-    <div class="wrap">
-      <div class="cta-band">
-        <img class="ring-deco" src="assets/img/ring-v1-red.png" alt="" style="width:min(300px,35%)">
-        <h2>Don’t see what you need?</h2>
-        <p>Most designs started as one person’s request. Describe the task and we’ll match you with a maker who can create something new.</p>
-        <div class="hero-actions">
-          <a class="btn btn-sky btn-lg" href="request.html">Request a custom tool</a>
-          <a class="btn btn-outline-light btn-lg" href="makers.html#share">Share your own design</a>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
+
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
@@ -109,25 +88,24 @@
           <svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true"><defs><clipPath id="lmf"><circle cx="14" cy="18" r="8"/></clipPath></defs><rect width="36" height="36" rx="10" fill="#2e2b7d"/><circle cx="14" cy="18" r="8" fill="#9edcff"/><circle cx="22" cy="18" r="8" fill="#ff9c98"/><circle cx="22" cy="18" r="8" fill="#e3a8f2" clip-path="url(#lmf)"/></svg>
           <span class="logo-word">SYMBIO</span>
         </a>
-        <p style="margin-top:1rem;max-width:340px">A community platform connecting people with limited hand mobility, disability hackers, and university makers.</p>
-        <div class="role-dots" aria-hidden="true"><span style="background:var(--c-user)"></span><span style="background:var(--c-symbio)"></span><span style="background:var(--c-maker)"></span><span style="background:var(--c-review)"></span><span style="background:var(--c-hacker)"></span><span style="background:var(--c-fund)"></span></div>
+        <p style="margin-top:1rem;max-width:340px">A community platform connecting people with limited hand mobility, disability hackers, and student makers.</p>
       </div>
       <div>
         <h4>Get a tool</h4>
-        <ul><li><a href="request.html">Request a tool</a></li><li><a href="designs.html">Browse designs</a></li><li><a href="index.html#how">How it works</a></li></ul>
+        <ul><li><a href="request.html">Request a tool</a></li><li><a href="designs.html">Browse designs</a></li><li><a href="my-tool.html">My tool</a></li></ul>
       </div>
       <div>
         <h4>Contribute</h4>
-        <ul><li><a href="makers.html">Open requests</a></li><li><a href="makers.html#share">Share a design</a></li><li><a href="makers.html#courses">Partner a course</a></li></ul>
+        <ul><li><a href="makers.html#board">Open requests</a></li><li><a href="makers.html#share">Share a design</a></li><li><a href="about.html#sponsors">Sponsor Symbio</a></li></ul>
       </div>
       <div>
         <h4>Symbio</h4>
-        <ul><li><a href="about.html">About us</a></li><li><a href="about.html#funding">Funding</a></li><li><a href="about.html#accessibility">Accessibility</a></li></ul>
+        <ul><li><a href="about.html">About</a></li><li><a href="about.html#requirements">Design requirements</a></li><li><a href="credits.html">Photo credits</a></li></ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Symbio. A Technology, Accessibility &amp; Design project at Olin College of Engineering.</span>
-      <span>Designed to meet WCAG 2.1 AA · <a href="credits.html">Photo credits</a></span>
+      <span>&copy; 2026 Symbio. A student project for Technology, Accessibility &amp; Design at Olin College of Engineering.</span>
+      <span>Built toward WCAG 2.1 AA</span>
     </div>
   </div>
 </footer>
@@ -136,43 +114,31 @@
 <script src="assets/js/main.js"></script>
 <script>
 (function () {
-  const grid = document.getElementById('grid'), cats = document.getElementById('cats'),
-        q = document.getElementById('q'), sort = document.getElementById('sort'),
-        rev = document.getElementById('onlyReviewed'), results = document.getElementById('results'), empty = document.getElementById('empty');
+  const grid = document.getElementById('grid'), cats = document.getElementById('cats'), q = document.getElementById('q'),
+        results = document.getElementById('results'), empty = document.getElementById('empty');
   const categories = ['All', ...new Set(DESIGNS.map(d => d.cat))];
   let cat = 'All';
   const params = new URLSearchParams(location.search);
   if (params.get('q')) q.value = params.get('q');
-
-  cats.innerHTML = categories.map(c => {
-    const n = c === 'All' ? DESIGNS.length : DESIGNS.filter(d => d.cat === c).length;
-    return `<button class="chip-btn" type="button" data-cat="${c}" aria-pressed="${c === 'All'}">${c} <span class="count">${n}</span></button>`;
-  }).join('');
-
+  cats.innerHTML = categories.map(c => `<button class="chip-btn" type="button" data-cat="${c}" aria-pressed="${c === 'All'}">${c}</button>`).join('');
   function render() {
     const terms = q.value.toLowerCase().split(/\s+/).filter(Boolean);
-    let list = DESIGNS.filter(d => (cat === 'All' || d.cat === cat) && (rev.getAttribute('aria-pressed') !== 'true' || d.reviewed));
+    let list = DESIGNS.filter(d => cat === 'All' || d.cat === cat);
     if (terms.length) list = list.filter(d => {
       const hay = (d.title + ' ' + d.desc + ' ' + d.cat + ' ' + d.tags).toLowerCase();
       return terms.some(t => hay.includes(t.replace(/s$/, '')));
     });
-    if (sort.value === 'builds') list.sort((a, b) => b.builds - a.builds);
-    if (sort.value === 'az') list.sort((a, b) => a.title.localeCompare(b.title));
-    if (sort.value === 'reviewed') list.sort((a, b) => (b.reviewed - a.reviewed) || (b.builds - a.builds));
     grid.innerHTML = list.map(renderDesignCard).join('');
     empty.style.display = list.length ? 'none' : 'block';
     results.textContent = `Showing ${list.length} of ${DESIGNS.length} designs` + (cat !== 'All' ? ` in ${cat}` : '') + (q.value ? ` for “${q.value}”` : '');
   }
-
   cats.addEventListener('click', e => {
     const b = e.target.closest('[data-cat]'); if (!b) return;
     cat = b.dataset.cat;
     cats.querySelectorAll('[data-cat]').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
     render();
   });
-  rev.addEventListener('click', () => { rev.setAttribute('aria-pressed', rev.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); render(); });
   q.addEventListener('input', render);
-  sort.addEventListener('change', render);
   symbioDictate(document.getElementById('qMic'), q, { replace: true });
   render();
 })();

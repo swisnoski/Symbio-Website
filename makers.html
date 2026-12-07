@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>For makers | Symbio</title>
-  <meta name="description" content="Claim open requests from people with limited hand mobility, co-design with them, and build tools that get reviewed and used.">
+  <meta name="description" content="Browse and claim open requests, message users, and share designs.">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
 
 <div class="utility">
   <div class="wrap">
-    <p>Custom tools for people with limited hand mobility. Built by students, reviewed by occupational therapists.</p>
+    <p><b>Student prototype.</b> People, requests and sponsors shown on this site are examples.</p>
     <div class="tools" role="group" aria-label="Accessibility options">
       <button class="util-btn" type="button" data-a11y="text" aria-pressed="false"><b aria-hidden="true">A+</b> <span class="lbl">Larger text</span></button>
       <button class="util-btn" type="button" data-a11y="contrast" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor"/></svg> High contrast</button>
@@ -37,83 +37,63 @@
     </button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="index.html#how">How it works</a>
-      <a href="designs.html">Browse designs</a>
+      <a href="designs.html">Designs</a>
       <a href="makers.html" aria-current="page">For makers</a>
+      <a href="my-tool.html">My tool</a>
       <a href="about.html">About</a>
       <a class="btn btn-sm" href="request.html">Request a tool</a>
     </nav>
   </div>
 </header>
+
 <main id="main">
-  <section class="page-hero bg-cream" style="padding-bottom:clamp(3rem,6vw,5rem)">
-    <div class="wrap media-split">
-      <div>
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>For makers</span></nav>
-        <span class="eyebrow">Students · Makerspaces · Courses</span>
-        <h1>Build for a real person. Finish something that matters.</h1>
-        <p class="lead">Claim a request, co-design with the person who’ll use it, and ship a tool that an occupational therapist signs off on. Materials, shipping and a stipend are covered by our funding partners.</p>
-        <div class="hero-actions" style="margin-top:1.75rem">
-          <a class="btn btn-lg" href="#board">See open requests</a>
-          <a class="btn btn-lg btn-ghost" href="#courses">Partner a course</a>
-        </div>
-        <div class="hero-note" style="gap:1.5rem;flex-wrap:wrap">
-          <span><b style="color:var(--ink);font-size:1.2rem">$75</b> stipend per delivered tool</span>
-          <span><b style="color:var(--ink);font-size:1.2rem">9</b> partner universities</span>
-          <span><b style="color:var(--ink);font-size:1.2rem">86</b> active makers</span>
-        </div>
+
+  <section class="page-hero bg-cream">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>For makers</span></nav>
+      <h1>Build something for a real person</h1>
+      <p class="lead">Students and makerspaces can browse open requests, claim one, and work directly with the person who will use the tool.</p>
+      <div class="hero-actions" style="margin-top:1.5rem">
+        <a class="btn btn-lg" href="#board">See open requests</a>
+        <a class="btn btn-lg btn-ghost" href="#share">Share a design</a>
       </div>
-      <div class="photo reveal"><img src="assets/img/students.jpg" alt="Three students collaborating around a table with laptops"></div>
     </div>
   </section>
 
-  <!-- ============ BOARD ============ -->
   <section id="board">
     <div class="wrap">
       <div class="section-head">
         <div>
           <span class="eyebrow">Open requests</span>
           <h2>Requests waiting for a maker</h2>
-          <p>Names are shortened for privacy. Full details unlock once you claim a request.</p>
+          <p>Example requests. Claim one to start working with the user.</p>
         </div>
+        
       </div>
 
-      <div class="toolbar">
-        <div class="chips" role="group" aria-label="Filter by skill" id="skills" style="margin:0">
-          <button class="chip-btn" type="button" data-skill="all" aria-pressed="true">All skills</button>
-          <button class="chip-btn" type="button" data-skill="3D printing" aria-pressed="false">3D printing</button>
-          <button class="chip-btn" type="button" data-skill="Sewing" aria-pressed="false">Sewing &amp; textiles</button>
-          <button class="chip-btn" type="button" data-skill="Laser cutting" aria-pressed="false">Laser cutting</button>
-          <button class="chip-btn" type="button" data-skill="Electronics" aria-pressed="false">Electronics</button>
-        </div>
-        <label class="sr-only" for="region">Region</label>
-        <select class="select" id="region" style="margin-left:auto">
-          <option value="all">All of New England</option>
-          <option value="MA">Massachusetts</option>
-          <option value="RI">Rhode Island</option>
-          <option value="CT">Connecticut</option>
-          <option value="ME">Maine</option>
-        </select>
+      <div class="chips" role="group" aria-label="Filter by skill" id="skills">
+        <button class="chip-btn" type="button" data-skill="all" aria-pressed="true">All skills</button>
+        <button class="chip-btn" type="button" data-skill="3D printing" aria-pressed="false">3D printing</button>
+        <button class="chip-btn" type="button" data-skill="Sewing" aria-pressed="false">Sewing</button>
+        <button class="chip-btn" type="button" data-skill="Laser cutting" aria-pressed="false">Laser cutting</button>
       </div>
-      <p class="results-line" id="boardCount" aria-live="polite" style="margin-top:1rem"></p>
-
+      <p class="results-line" id="boardCount" aria-live="polite"></p>
       <div class="board">
         <div class="request-list" id="requests"></div>
-
         <aside class="chat" aria-label="Project messages">
           <div class="chat-head">
             <div class="faces"><img src="assets/img/gracie.png" alt=""><img src="assets/img/river.png" alt=""><img src="assets/img/trevor.png" alt=""></div>
-            <div style="flex:1;min-width:0"><strong>Gracie’s hair-tie ring</strong><span>Gracie · River · you (Trevor)</span></div>
+            <div style="flex:1;min-width:0"><strong>Gracie's hair-tie ring</strong><span>Gracie · River · you (Trevor)</span></div>
             <span class="tag tag-review">In review</span>
           </div>
           <div class="chat-body" id="chatBody" role="log" aria-live="polite" tabindex="0">
-            <p class="system-note">You claimed this request · Oct 28</p>
-            <div class="msg"><img src="assets/img/gracie.png" alt=""><div class="bubble"><b>Gracie</b>Hi Trevor! The hard part is holding the hair tie open while I pull my hair through.</div></div>
-            <div class="msg me"><img src="assets/img/trevor.png" alt=""><div class="bubble"><b>You</b>Thanks Gracie! River’s ring design should help. Could we do a quick video call so I can measure your finger?</div></div>
-            <div class="msg"><img src="assets/img/river.png" alt=""><div class="bubble"><b>River · designer</b>Happy to help. Tip: make the lip flare wider than you think. Thin elastics roll right off.</div></div>
-            <div class="msg me"><img src="assets/img/trevor.png" alt=""><div class="bubble"><b>You</b>Version 1 is in the mail today.<span class="attach"><img src="assets/img/ring-v1-red.png" alt="">ring_v1_gracie.stl</span></div></div>
-            <div class="msg"><img src="assets/img/gracie.png" alt=""><div class="bubble"><b>Gracie</b>It works, but the tie slips off the edge. River was right! Sending it back with notes.</div></div>
-            <div class="msg me"><img src="assets/img/trevor.png" alt=""><div class="bubble"><b>You</b>Widened the flare to 11 mm and rounded the edge. Sent to Priya for OT review.<span class="attach"><img src="assets/img/ring-v2-yellow.png" alt="">ring_v2_gracie.stl</span></div></div>
-            <p class="system-note">Priya S., OTR/L joined as reviewer</p>
+            <p class="system-note">Symbio connected you with Gracie and River</p>
+            <div class="msg"><img src="assets/img/gracie.png" alt=""><div class="bubble"><b>Gracie</b>Hi Trevor! I can't hold a hair tie open while I pull my hair through with one hand.</div></div>
+            <div class="msg me"><img src="assets/img/trevor.png" alt=""><div class="bubble"><b>You</b>River's ring looks like a great start. Could we meet over Zoom so I can fit it to you?</div></div>
+            <div class="msg"><img src="assets/img/river.png" alt=""><div class="bubble"><b>River · designer</b>Happy to help. Share what you change and I'll add it to the design page.</div></div>
+            <div class="msg me"><img src="assets/img/trevor.png" alt=""><div class="bubble"><b>You</b>Version 1 is in the mail!<span class="attach"><img src="assets/img/ring-v1-red.png" alt="">ring_v1.stl</span></div></div>
+            <div class="msg"><img src="assets/img/gracie.png" alt=""><div class="bubble"><b>Gracie</b>I tried it. Sending it back with my feedback.</div></div>
+            <div class="msg me"><img src="assets/img/trevor.png" alt=""><div class="bubble"><b>You</b>Version 2 is ready and sent to a reviewer for quality control.<span class="attach"><img src="assets/img/ring-v2-yellow.png" alt="">ring_v2.stl</span></div></div>
           </div>
           <form class="chat-input" id="chatForm">
             <label class="sr-only" for="chatMsg">Message</label>
@@ -125,96 +105,46 @@
     </div>
   </section>
 
-  <!-- ============ PROCESS ============ -->
   <section class="bg-cream">
     <div class="wrap">
       <div class="section-head">
         <div>
           <span class="eyebrow">How making works</span>
-          <h2>Structure that helps you finish</h2>
-          <p>Volunteer projects stall when classes get busy. Symbio gives you a real person, clear milestones and a reviewer, so tools actually get delivered.</p>
+          <h2>Three steps</h2>
+          
         </div>
+        
       </div>
+
       <div class="grid-3">
-        <div class="card reveal">
-          <div class="icon-tile" style="background:var(--t-maker)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
-          <h3>1. Claim &amp; meet</h3>
-          <p>Claim a request that matches your skills. We schedule a 20-minute intro video call with the user, and the original designer if they’re available.</p>
-        </div>
-        <div class="card reveal">
-          <div class="icon-tile" style="background:var(--t-user)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
-          <h3>2. Prototype with them</h3>
-          <p>Start from the community design, adjust it to the person, and mail prototypes with prepaid returns. Most tools take two or three rounds.</p>
-        </div>
-        <div class="card reveal">
-          <div class="icon-tile" style="background:var(--t-review)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
-          <h3>3. Review &amp; deliver</h3>
-          <p>An occupational therapist checks the final version. Once it’s approved, you deliver it, document your changes, and receive your stipend.</p>
-        </div>
+        <div class="card"><h3>1. Claim a request</h3><p>Pick one that fits your skills. You start from a design a disability hacker already posted.</p></div>
+        <div class="card"><h3>2. Iterate with the user</h3><p>Message them here, meet over video, and mail prototypes. They try each one and send feedback.</p></div>
+        <div class="card"><h3>3. Review and deliver</h3><p>A reviewer checks the final version for quality. Your changes are shared back to the design page.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- ============ COURSES ============ -->
-  <section id="courses">
-    <div class="wrap media-split">
-      <div class="photo reveal"><img src="assets/img/makerspace-printers.jpg" alt="A row of 3D printers in a university makerspace"></div>
-      <div>
-        <span class="eyebrow">For faculty &amp; makerspace staff</span>
-        <h2>Bring real users into your course</h2>
-        <p class="lead" style="margin-bottom:1.5rem">We build a semester project pack with you, so assistive-tech projects fit your syllabus, deadlines and lab capacity.</p>
-        <ul class="checks" style="margin-bottom:2rem">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Pre-screened requests sized to a 6–14 week schedule</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>User interviews arranged and supported by Symbio</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>OT review for quality, so liability doesn’t fall on your lab</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Repairs handled after the semester ends, by Symbio or the next cohort</span></li>
-        </ul>
-        <div class="quote-by" style="margin-bottom:1.75rem">
-          <img src="assets/img/p-elena.jpg" alt="">
-          <div><strong>“My students care more when there’s a name on the request.”</strong><span>Dr. Elena R., Professor of Engineering Design</span></div>
-        </div>
-        <a class="btn btn-lg" href="mailto:partners@symbio.example">Talk to our partnerships team</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ SHARE A DESIGN ============ -->
   <section id="share" class="bg-navy">
     <div class="wrap two-col" style="align-items:start">
       <div>
         <span class="eyebrow">For disability hackers</span>
-        <h2>You already solved it. Let others build on it.</h2>
-        <p class="lead" style="margin-bottom:1.75rem">Designs scattered across blogs, Instructables and Facebook groups are hard to find. On Symbio, your solution reaches people who need it, and student makers do the building.</p>
-        <ul class="checks" style="color:#e1e0f7">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Your name stays on every version and every build</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Share the idea, the files, or both. You choose the license.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>See who your design helped and how makers improved it</span></li>
-        </ul>
-        <div class="card" style="margin-top:2rem;background:var(--navy-2);border-color:rgba(255,255,255,.1);display:flex;gap:1rem;align-items:center">
-          <img src="assets/img/river.png" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top;background:var(--t-hacker);flex:none">
-          <p style="color:#ecebff;margin:0">“My ring has been rebuilt 34 times. I’ve never met most of those people, but I get to see every version.” <br><b style="color:#fff">River</b></p>
-        </div>
+        <h2>Already solved it? Let others build on it.</h2>
+        <p class="lead" style="margin-bottom:1.75rem">Post your design once, and student makers can adapt it for people who need it. Your name stays on it.</p>
+        <ul class="checks" style="color:#e1e0f7"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Share an idea, files, or both</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>See how makers improve it</span></li></ul>
       </div>
-
       <form class="panel" id="shareForm" style="box-shadow:none">
         <h3 style="font-size:1.35rem">Share a design</h3>
-        <p style="color:var(--muted)">Takes about five minutes. You can add files later.</p>
         <div class="field"><label for="dName">What is it called?</label><input class="input" id="dName" required placeholder="e.g. One-handed hair-tie ring"></div>
-        <div class="field"><label for="dProblem">What problem does it solve?</label><textarea class="textarea" id="dProblem" style="min-height:110px" placeholder="Who is it for, and what does it make easier?"></textarea></div>
-        <div class="field">
-          <span class="label" id="shareLbl">What can you share?</span>
-          <div class="choice-row" role="group" aria-labelledby="shareLbl" style="margin:0">
-            <label class="choice"><input type="checkbox" checked><span class="c-box"><b>Photos &amp; idea</b></span></label>
-            <label class="choice"><input type="checkbox"><span class="c-box"><b>Print files</b></span></label>
-            <label class="choice"><input type="checkbox"><span class="c-box"><b>Editable CAD</b></span></label>
-          </div>
-        </div>
-        <div class="field"><label for="dFiles">Photos or files <span class="hint">JPG, PNG, STL, STEP or PDF</span></label><input class="input" id="dFiles" type="file" multiple style="padding:.9rem"></div>
-        <button class="btn btn-lg" type="submit" style="width:100%">Submit for review</button>
+        <div class="field"><label for="dProblem">What problem does it solve?</label>
+          <div class="textarea-wrap"><textarea class="textarea" id="dProblem" style="min-height:110px"></textarea><button class="dictate" type="button" id="dictShare" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg> Speak instead</button></div></div>
+        <div class="field"><label for="dFiles">Photos or files <span class="hint">Optional. JPG, PNG, STL or PDF</span></label><input class="input" id="dFiles" type="file" multiple style="padding:.9rem"></div>
+        <button class="btn btn-lg" type="submit" style="width:100%">Post design</button>
       </form>
     </div>
   </section>
+
 </main>
+
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
@@ -223,25 +153,24 @@
           <svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true"><defs><clipPath id="lmf"><circle cx="14" cy="18" r="8"/></clipPath></defs><rect width="36" height="36" rx="10" fill="#2e2b7d"/><circle cx="14" cy="18" r="8" fill="#9edcff"/><circle cx="22" cy="18" r="8" fill="#ff9c98"/><circle cx="22" cy="18" r="8" fill="#e3a8f2" clip-path="url(#lmf)"/></svg>
           <span class="logo-word">SYMBIO</span>
         </a>
-        <p style="margin-top:1rem;max-width:340px">A community platform connecting people with limited hand mobility, disability hackers, and university makers.</p>
-        <div class="role-dots" aria-hidden="true"><span style="background:var(--c-user)"></span><span style="background:var(--c-symbio)"></span><span style="background:var(--c-maker)"></span><span style="background:var(--c-review)"></span><span style="background:var(--c-hacker)"></span><span style="background:var(--c-fund)"></span></div>
+        <p style="margin-top:1rem;max-width:340px">A community platform connecting people with limited hand mobility, disability hackers, and student makers.</p>
       </div>
       <div>
         <h4>Get a tool</h4>
-        <ul><li><a href="request.html">Request a tool</a></li><li><a href="designs.html">Browse designs</a></li><li><a href="index.html#how">How it works</a></li></ul>
+        <ul><li><a href="request.html">Request a tool</a></li><li><a href="designs.html">Browse designs</a></li><li><a href="my-tool.html">My tool</a></li></ul>
       </div>
       <div>
         <h4>Contribute</h4>
-        <ul><li><a href="makers.html">Open requests</a></li><li><a href="makers.html#share">Share a design</a></li><li><a href="makers.html#courses">Partner a course</a></li></ul>
+        <ul><li><a href="makers.html#board">Open requests</a></li><li><a href="makers.html#share">Share a design</a></li><li><a href="about.html#sponsors">Sponsor Symbio</a></li></ul>
       </div>
       <div>
         <h4>Symbio</h4>
-        <ul><li><a href="about.html">About us</a></li><li><a href="about.html#funding">Funding</a></li><li><a href="about.html#accessibility">Accessibility</a></li></ul>
+        <ul><li><a href="about.html">About</a></li><li><a href="about.html#requirements">Design requirements</a></li><li><a href="credits.html">Photo credits</a></li></ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Symbio. A Technology, Accessibility &amp; Design project at Olin College of Engineering.</span>
-      <span>Designed to meet WCAG 2.1 AA · <a href="credits.html">Photo credits</a></span>
+      <span>&copy; 2026 Symbio. A student project for Technology, Accessibility &amp; Design at Olin College of Engineering.</span>
+      <span>Built toward WCAG 2.1 AA</span>
     </div>
   </div>
 </footer>
@@ -251,75 +180,60 @@
 <script>
 (function () {
   const REQS = [
-    { img: 'assets/img/p-robert.jpg', ini: 'RB', bg: '--c-user', name: 'Robert, 71', where: 'Lowell, MA', st: 'MA', title: 'Turning the key in my front-door lock', body: 'Arthritis in both hands makes pinching and twisting a small key painful. Locked out twice this winter.', skills: ['3D printing'], base: 'Paddle key turner', hrs: '4–6 hrs', posted: '2 days ago' },
-    { img: 'assets/img/p-claire.jpg', ini: 'CL', bg: '--c-symbio', name: 'Claire, 52', where: 'Newton, MA', st: 'MA', title: 'Eating out at restaurants without my own utensils', body: 'Born without hands. Home utensils work, but I want something compact that grips any restaurant fork or spoon.', skills: ['3D printing', 'Sewing'], base: 'Adjustable utensil cuff', hrs: '8–12 hrs', posted: '3 days ago' },
-    { img: 'assets/img/p-margaret.jpg', ini: 'MA', bg: '--c-review', name: 'Margaret, 68', where: 'Worcester, MA', st: 'MA', title: 'Holding cards at weekly bridge night', body: 'My fingers cramp after a few hands. I’d like a holder that looks nice on the table and fits 13 cards.', skills: ['Laser cutting', '3D printing'], base: 'Playing card holder', hrs: '3–5 hrs', posted: '4 days ago' },
-    { img: 'assets/img/p-dev.jpg', ini: 'DV', bg: '--c-hacker', name: 'Dev, 45', where: 'Providence, RI', st: 'RI', title: 'Using my phone without mis-tapping', body: 'Essential tremor. I hit the wrong buttons when texting and calling. A stand plus a stylus might help.', skills: ['3D printing', 'Electronics'], base: 'Hands-free phone stand', hrs: '6–10 hrs', posted: '5 days ago' },
-    { img: 'assets/img/p-joan.jpg', ini: 'JO', bg: '--c-maker', name: 'Joan, 77', where: 'Portland, ME', st: 'ME', title: 'Pulling on compression socks each morning', body: 'Limited reach and a weak grip after shoulder surgery. My daughter helps now, but she moved away.', skills: ['Sewing'], base: 'New design', hrs: '6–8 hrs', posted: '1 week ago' },
-    { img: 'assets/img/p-luis.jpg', ini: 'LU', bg: '--c-fund', name: 'Luis, 58', where: 'Hartford, CT', st: 'CT', title: 'Opening child-proof pill bottles', body: 'Stroke affected my right side. I take five medications a day, and every cap is a fight.', skills: ['3D printing'], base: 'Multi-size cap opener', hrs: '3–4 hrs', posted: '1 week ago' }
+    { img: 'assets/img/p-robert.jpg', name: 'Robert', title: 'Turning the key in my front-door lock', body: 'Pinching and twisting a small key is painful.', skills: ['3D printing'], base: 'Paddle key turner' },
+    { img: 'assets/img/p-claire.jpg', name: 'Claire', title: 'Eating out without my own utensils', body: 'I want something compact that grips any restaurant fork or spoon.', skills: ['3D printing', 'Sewing'], base: 'Adjustable utensil cuff' },
+    { img: 'assets/img/p-margaret.jpg', name: 'Margaret', title: 'Holding cards at bridge night', body: 'My fingers cramp after a few hands.', skills: ['Laser cutting'], base: 'Playing card holder' },
+    { img: 'assets/img/p-dev.jpg', name: 'Dev', title: 'Using my phone without mis-tapping', body: 'I hit the wrong buttons when texting and calling.', skills: ['3D printing'], base: 'Hands-free phone stand' },
+    { img: 'assets/img/p-joan.jpg', name: 'Joan', title: 'Pulling on compression socks', body: 'Limited reach and a weak grip make this hard every morning.', skills: ['Sewing'], base: 'New design' },
+    { img: 'assets/img/p-luis.jpg', name: 'Luis', title: 'Opening child-proof pill bottles', body: 'Every cap is a fight with one working hand.', skills: ['3D printing'], base: 'Multi-size cap opener' }
   ];
   const list = document.getElementById('requests'), count = document.getElementById('boardCount');
   let skill = 'all';
   const claimed = new Set();
-
   function render() {
-    const region = document.getElementById('region').value;
-    const items = REQS.filter(r => (skill === 'all' || r.skills.includes(skill)) && (region === 'all' || r.st === region));
-    list.innerHTML = items.map((r, i) => {
+    const items = REQS.filter(r => skill === 'all' || r.skills.includes(skill));
+    list.innerHTML = items.map(r => {
       const id = REQS.indexOf(r), on = claimed.has(id);
       return `<article class="request-card${on ? ' claimed' : ''}">
         <img class="rc-avatar" src="${r.img}" alt="">
-        <div>
-          <h3>${r.title}</h3>
-          <div class="rc-who">${r.name} · ${r.where} · posted ${r.posted}</div>
-          <p>${r.body}</p>
-          <div class="rc-tags">${r.skills.map(s => `<span class="tag tag-maker">${s}</span>`).join('')}<span class="tag tag-hacker">Starts from: ${r.base}</span></div>
-        </div>
-        <div class="rc-side">
-          <span class="est">Estimated<b>${r.hrs}</b></span>
-          <button class="btn btn-sm btn-claim" type="button" data-id="${id}" aria-pressed="${on}">${on ? 'Claimed' : 'Claim request'}<span class="sr-only">: ${r.title}</span></button>
-        </div>
+        <div><h3>${r.title}</h3><div class="rc-who">${r.name}</div><p>${r.body}</p>
+          <div class="rc-tags">${r.skills.map(s => `<span class="tag tag-maker">${s}</span>`).join('')}<span class="tag tag-hacker">Starts from: ${r.base}</span></div></div>
+        <div class="rc-side"><button class="btn btn-sm btn-claim" type="button" data-id="${id}" aria-pressed="${on}">${on ? 'Claimed' : 'Claim request'}<span class="sr-only">: ${r.title}</span></button></div>
       </article>`;
-    }).join('') || '<p class="card" style="text-align:center;color:var(--muted)">No open requests match these filters right now.</p>';
+    }).join('');
     count.textContent = `${items.length} open request${items.length === 1 ? '' : 's'}`;
   }
-
   document.getElementById('skills').addEventListener('click', e => {
     const b = e.target.closest('[data-skill]'); if (!b) return;
     skill = b.dataset.skill;
     document.querySelectorAll('[data-skill]').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
     render();
   });
-  document.getElementById('region').addEventListener('change', render);
   list.addEventListener('click', e => {
     const b = e.target.closest('.btn-claim'); if (!b) return;
     const id = Number(b.dataset.id), r = REQS[id];
-    if (claimed.has(id)) { claimed.delete(id); symbioToast('Released ' + r.name.split(',')[0] + '’s request'); }
-    else { claimed.add(id); symbioToast('You claimed ' + r.name.split(',')[0] + '’s request. We’ll set up your intro call.'); }
+    if (claimed.has(id)) { claimed.delete(id); symbioToast('Released ' + r.name + '’s request'); }
+    else { claimed.add(id); symbioToast('You claimed ' + r.name + '’s request. You can now message them.'); }
     render();
     const again = list.querySelector(`.btn-claim[data-id="${id}"]`); if (again) again.focus();
   });
   render();
-
-  /* Chat */
   const body = document.getElementById('chatBody');
   body.scrollTop = body.scrollHeight;
   document.getElementById('chatForm').addEventListener('submit', e => {
     e.preventDefault();
     const inp = document.getElementById('chatMsg'), txt = inp.value.trim(); if (!txt) return;
-    const m = document.createElement('div');
-    m.className = 'msg me';
+    const m = document.createElement('div'); m.className = 'msg me';
     m.innerHTML = '<img src="assets/img/trevor.png" alt=""><div class="bubble"><b>You</b><span></span></div>';
     m.querySelector('span').textContent = txt;
     body.appendChild(m); inp.value = ''; body.scrollTop = body.scrollHeight;
   });
-
-  /* Share form */
+  symbioDictate(document.getElementById('dictShare'), document.getElementById('dProblem'), { continuous: true });
   document.getElementById('shareForm').addEventListener('submit', e => {
     e.preventDefault();
     const n = document.getElementById('dName');
     if (!n.value.trim()) { n.focus(); symbioToast('Add a name for your design first.'); return; }
-    symbioToast('Thanks! “' + n.value.trim() + '” was sent for review.');
+    symbioToast('Thanks! “' + n.value.trim() + '” was posted.');
     e.target.reset();
   });
 })();

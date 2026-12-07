@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Symbio | Everyday tools, made together</title>
-  <meta name="description" content="Symbio connects people with limited hand mobility to disability hackers and university makers who customize, build and ship assistive tools.">
+  <meta name="description" content="Symbio connects people with limited hand mobility, disability hackers, and student makers who build custom tools.">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
 
 <div class="utility">
   <div class="wrap">
-    <p>Custom tools for people with limited hand mobility. Built by students, reviewed by occupational therapists.</p>
+    <p><b>Student prototype.</b> People, requests and sponsors shown on this site are examples.</p>
     <div class="tools" role="group" aria-label="Accessibility options">
       <button class="util-btn" type="button" data-a11y="text" aria-pressed="false"><b aria-hidden="true">A+</b> <span class="lbl">Larger text</span></button>
       <button class="util-btn" type="button" data-a11y="contrast" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor"/></svg> High contrast</button>
@@ -37,8 +37,9 @@
     </button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="index.html#how">How it works</a>
-      <a href="designs.html">Browse designs</a>
+      <a href="designs.html">Designs</a>
       <a href="makers.html">For makers</a>
+      <a href="my-tool.html">My tool</a>
       <a href="about.html">About</a>
       <a class="btn btn-sm" href="request.html">Request a tool</a>
     </nav>
@@ -47,108 +48,66 @@
 
 <main id="main">
 
-  <!-- ============ HERO ============ -->
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow">Community-designed · Student-built · OT-reviewed</span>
-        <h1>Everyday tools, <span class="hl">made with you.</span></h1>
-        <p class="lead">Symbio connects people with limited hand mobility to the disability hackers who have already solved the problem, and to university makers who customize, build and mail the tool to your door.</p>
+        <span class="eyebrow">Community-designed · Student-built · Reviewed</span>
+        <h1>Everyday tools, <span class="hl">made together.</span></h1>
+        <p class="lead">Symbio connects people with limited hand mobility, disability hackers who designed their own solutions, and students who bring those ideas to life.</p>
         <div class="hero-actions">
-          <a class="btn btn-lg" href="request.html">
-            Request a tool
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="btn btn-lg btn-ghost" href="designs.html">Browse 148 designs</a>
-        </div>
-        <div class="hero-note">
-          <div class="avatar-stack" aria-hidden="true">
-            <img src="assets/img/p-margaret.jpg" alt="">
-            <img src="assets/img/p-robert.jpg" alt="">
-            <img src="assets/img/p-dana.jpg" alt="">
-            <img src="assets/img/p-leo.jpg" alt="">
-          </div>
-          <span><b style="color:var(--ink)">312 tools delivered</b> across New England. Free during our pilot.</span>
+          <a class="btn btn-lg" href="request.html">Request a tool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-lg btn-ghost" href="designs.html">Browse designs</a>
         </div>
       </div>
-
       <div class="hero-visual">
         <div class="hero-photo"><img src="assets/img/hero-workbench.jpg" alt="A 3D printer on a desk beside a laptop and several printed objects"></div>
-        <div class="hero-cards" aria-label="Recent activity" role="group">
-          <div class="float-card fc-1">
-            <div class="fc-img"><img src="assets/img/ring-v2-yellow.png" alt=""></div>
-            <div><strong>Hair-tie ring v2</strong><span>Delivered to Gracie · fit approved by her OT</span></div>
-          </div>
-          <div class="float-card fc-2">
-            <span class="status-dot" aria-hidden="true"></span>
-            <div><strong>Trevor claimed a request</strong><span>Key turner for Robert, 71 · Lowell, MA</span></div>
-          </div>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ STATS ============ -->
-  <section class="section-tight bg-cream" aria-label="Symbio by the numbers">
-    <div class="wrap stats">
-      <div class="stat reveal"><b>148</b><span>open-source designs from disability hackers</span></div>
-      <div class="stat reveal"><b>312</b><span>custom tools built and delivered</span></div>
-      <div class="stat reveal"><b>16 days</b><span>median time from request to first prototype</span></div>
-      <div class="stat reveal"><b>4.8 / 5</b><span>average fit rating from users</span></div>
+  <section class="section-tight bg-cream">
+    <div class="wrap problem">
+      <span class="eyebrow">The problem</span>
+      <p>Disability hackers have already designed clever solutions to everyday problems. But many of these DIY solutions aren't sold as accessible products, so older adults with limited hand mobility struggle to learn about them, or to get one made.</p>
     </div>
   </section>
 
-  <!-- ============ HOW IT WORKS ============ -->
   <section id="how">
     <div class="wrap">
       <div class="section-head">
         <div>
           <span class="eyebrow">How it works</span>
-          <h2>Tell us the task. We’ll bring the people who can solve it.</h2>
-          <p>No 3D printer, CAD skills or technical words needed. You describe what’s hard, and the community does the rest.</p>
+          <h2>Tell us the task. We bring the people who can solve it.</h2>
+          <p>No 3D printer or technical words needed.</p>
         </div>
-        <a class="btn btn-ghost" href="request.html">Start a request</a>
+        
       </div>
+
       <ol class="steps" style="list-style:none;padding:0;margin:0">
-        <li class="step reveal">
-          <div class="step-num" style="background:var(--c-user)">1</div>
-          <h3>Describe the task</h3>
-          <p>Speak or type what’s difficult, like tying your hair or opening jars. It takes about three minutes.</p>
-        </li>
-        <li class="step reveal">
-          <div class="step-num" style="background:var(--c-symbio)">2</div>
-          <h3>Get matched</h3>
-          <p>We find a proven community design and pair you with a student maker at a partner university.</p>
-        </li>
-        <li class="step reveal">
-          <div class="step-num" style="background:var(--c-maker)">3</div>
-          <h3>Try it at home</h3>
-          <p>Your maker sizes the tool to you over video, then mails a prototype. Shipping is prepaid both ways.</p>
-        </li>
-        <li class="step reveal">
-          <div class="step-num" style="background:var(--c-hacker)">4</div>
-          <h3>Keep what works</h3>
-          <p>Share quick feedback, and an occupational therapist reviews the final version before you keep it.</p>
-        </li>
+        <li class="step"><div class="step-num" style="background:var(--c-user)">1</div><h3>Submit a request</h3><p>Describe what's hard in your own words. You can type or speak.</p></li>
+        <li class="step"><div class="step-num" style="background:var(--c-symbio)">2</div><h3>Get connected</h3><p>Symbio finds a design from a disability hacker and connects you with a student maker.</p></li>
+        <li class="step"><div class="step-num" style="background:var(--c-maker)">3</div><h3>Try it at home</h3><p>Your maker mails you a prototype. You try it, share feedback and send it back.</p></li>
+        <li class="step"><div class="step-num" style="background:var(--c-review)">4</div><h3>Reviewed for quality</h3><p>A reviewer checks the final version before it's yours.</p></li>
       </ol>
     </div>
   </section>
 
-  <!-- ============ SYSTEM ============ -->
   <section class="bg-cream">
     <div class="wrap">
       <div class="section-head">
         <div>
           <span class="eyebrow">Our system</span>
-          <h2>One community. Five roles. Better tools.</h2>
-          <p>Symbio sits in the middle, so the people with lived experience, the people with workshops and the people who check quality can work as one team.</p>
+          <h2>One community, five roles</h2>
+          <p>Symbio sits in the middle, so each group can do what it does best.</p>
         </div>
+        
       </div>
+
       <div class="system">
-        <figure class="system-diagram reveal" style="margin:0">
+        <figure class="system-diagram" style="margin:0">
           <svg viewBox="0 0 760 470" role="img" aria-labelledby="sysTitle sysDesc">
             <title id="sysTitle">The Symbio system</title>
-            <desc id="sysDesc">Users submit requests to Symbio. Disability hackers post designs to Symbio. Symbio connects makers and students, who iterate on the design directly with users and send products to reviewers for quality control. Funding supports Symbio's operations and student incentives.</desc>
+            <desc id="sysDesc">Users submit requests to Symbio. Disability hackers post designs to Symbio. Symbio connects with students and makerspaces, who work in an iterative design loop with users and send products to reviewers for quality control. Funding pays for website operations and student incentives.</desc>
             <defs>
               <marker id="aBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#5ba3ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
               <marker id="aPurple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#e3a8f2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
@@ -172,14 +131,15 @@
 
             <!-- edge labels -->
             <g class="edge-label">
-              <text x="234" y="222" text-anchor="middle">SUBMIT</text>
+              <text x="234" y="196" text-anchor="middle">SUBMITS</text>
+              <text x="234" y="222" text-anchor="middle">REQUEST</text>
               <text x="518" y="258" text-anchor="middle">CONNECTS</text>
               <text x="372" y="160" text-anchor="end">QUALITY</text>
-              <text x="372" y="175" text-anchor="end">CHECK</text>
+              <text x="372" y="175" text-anchor="end">CONTROL</text>
               <text x="626" y="150" text-anchor="start" fill="#96f2cf">POSTS DESIGNS</text>
               <text x="510" y="118" text-anchor="middle">REVIEW</text>
               <text x="180" y="350" text-anchor="middle">ITERATIVE DESIGN</text>
-              <text x="372" y="358" text-anchor="end">FUNDS</text>
+              <text x="372" y="358" text-anchor="end">WEBSITE</text>
               <text x="372" y="373" text-anchor="end">OPERATIONS</text>
               <text x="560" y="436" text-anchor="middle">STUDENT</text>
               <text x="560" y="451" text-anchor="middle">INCENTIVES</text>
@@ -189,8 +149,8 @@
             <g>
               <rect x="295" y="42" width="170" height="56" rx="28" fill="#ffe58f"/>
               <text class="node-label" x="380" y="77" text-anchor="middle">REVIEWER</text>
-              <rect x="560" y="42" width="190" height="56" rx="28" fill="#96f2cf"/>
-              <text class="node-label" x="655" y="77" text-anchor="middle">HACKER</text>
+              <rect x="530" y="42" width="225" height="56" rx="28" fill="#96f2cf"/>
+              <text class="node-label" x="642" y="77" text-anchor="middle">DISABILITY HACKER</text>
               <rect x="10" y="208" width="172" height="56" rx="28" fill="#5ba3ff"/>
               <text class="node-label" x="96" y="243" text-anchor="middle">USER</text>
               <rect x="295" y="208" width="170" height="56" rx="28" fill="#e3a8f2"/>
@@ -202,207 +162,85 @@
             </g>
           </svg>
         </figure>
-
         <div class="roles">
-          <a class="role" href="request.html"><span class="chip" style="background:var(--c-user)"></span><div><h3>Users</h3><p>People with limited hand mobility describe a daily-living task and test prototypes at home.</p></div></a>
-          <a class="role" href="designs.html"><span class="chip" style="background:var(--c-hacker)"></span><div><h3>Disability hackers</h3><p>People who built their own solution share it openly, so others don’t start from zero.</p></div></a>
-          <a class="role" href="makers.html"><span class="chip" style="background:var(--c-maker)"></span><div><h3>Makers &amp; students</h3><p>University courses and makerspaces customize, fabricate and ship each tool.</p></div></a>
-          <a class="role" href="about.html#review"><span class="chip" style="background:var(--c-review)"></span><div><h3>Reviewers</h3><p>Occupational therapists check fit, safety and durability before a tool is final.</p></div></a>
-          <a class="role" href="about.html#funding"><span class="chip" style="background:var(--c-fund)"></span><div><h3>Funding partners</h3><p>Grants and donors cover materials, shipping and stipends for student makers.</p></div></a>
+          <div class="role"><span class="chip" style="background:var(--c-user)"></span><div><h3>Users</h3><p>People with limited hand mobility who submit a request and test prototypes at home.</p></div></div>
+          <div class="role"><span class="chip" style="background:var(--c-hacker)"></span><div><h3>Disability hackers</h3><p>People who designed their own solutions and post them to Symbio.</p></div></div>
+          <div class="role"><span class="chip" style="background:var(--c-maker)"></span><div><h3>Students &amp; makerspaces</h3><p>Students looking for hands-on learning, who build and adjust each tool.</p></div></div>
+          <div class="role"><span class="chip" style="background:var(--c-review)"></span><div><h3>Reviewers</h3><p>Review products for quality control before they're final.</p></div></div>
+          <div class="role"><span class="chip" style="background:var(--c-fund)"></span><div><h3>Funding</h3><p>Pays for website operations, shipping and student incentives.</p></div></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ STORY ============ -->
   <section>
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Story</span>
-          <h2>How Gracie got her ponytail back</h2>
-          <p>After a severe stroke, Gracie lost most of the movement in her left arm. Tying her hair, a five-second job for most people, became something she needed help with every morning.</p>
+          <span class="eyebrow">Example</span>
+          <h2>How Gracie could get her ponytail back</h2>
+          <p>A walk-through of how Symbio is meant to work, from our pitch.</p>
         </div>
+        
       </div>
 
       <div class="story">
-        <div>
-          <div class="story-people" style="grid-template-columns:repeat(3,1fr)">
-            <div class="person-card reveal">
-              <div class="pc-img" style="background:var(--t-user);height:190px"><img src="assets/img/gracie.png" alt="Portrait of Gracie, smiling"></div>
-              <div class="pc-body"><span class="tag tag-solid-user">User</span><strong style="margin-top:.5rem">Gracie, 63</strong><span>Lives one-handed after a stroke</span></div>
-            </div>
-            <div class="person-card reveal">
-              <div class="pc-img" style="background:var(--t-hacker);height:190px"><img src="assets/img/river.png" alt="Portrait of River"></div>
-              <div class="pc-body"><span class="tag tag-solid-hacker">Hacker</span><strong style="margin-top:.5rem">River</strong><span>Designed the original ring</span></div>
-            </div>
-            <div class="person-card reveal">
-              <div class="pc-img" style="background:var(--t-maker);height:190px"><img src="assets/img/trevor.png" alt="Portrait of Trevor"></div>
-              <div class="pc-body"><span class="tag tag-solid-maker">Maker</span><strong style="margin-top:.5rem">Trevor</strong><span>2nd-year MechE at Olin</span></div>
-            </div>
-          </div>
-
-          <figure class="card bg-navy reveal" style="margin:1rem 0 0;border:0;padding:2rem">
-            <blockquote class="big-quote" style="margin-bottom:1.25rem">“I hadn’t put my own hair up since the stroke. The second version clicked into place on the very first try.”</blockquote>
-            <figcaption class="quote-by"><img src="assets/img/gracie.png" alt="" style="object-fit:cover;object-position:top;background:var(--t-user)"><div><strong>Gracie</strong><span>Symbio user, Massachusetts</span></div></figcaption>
-          </figure>
+        <div class="story-people three">
+          <div class="person-card"><div class="pc-img" style="background:var(--t-user)"><img src="assets/img/gracie.png" alt="Portrait of Gracie, smiling"></div><div class="pc-body"><span class="tag tag-solid-user">User</span><strong style="margin-top:.5rem">Gracie, 63</strong><span>Lost mobility in her left arm after a severe stroke</span></div></div>
+          <div class="person-card"><div class="pc-img" style="background:var(--t-hacker)"><img src="assets/img/river.png" alt="Portrait of River"></div><div class="pc-body"><span class="tag tag-solid-hacker">Hacker</span><strong style="margin-top:.5rem">River</strong><span>Posted a hair-tie ring design</span></div></div>
+          <div class="person-card"><div class="pc-img" style="background:var(--t-maker)"><img src="assets/img/trevor.png" alt="Portrait of Trevor"></div><div class="pc-body"><span class="tag tag-solid-maker">Maker</span><strong style="margin-top:.5rem">Trevor</strong><span>2nd-year MechE student at Olin</span></div></div>
         </div>
-
         <ol class="timeline">
-          <li class="reveal">
-            <span class="tl-dot" style="background:var(--c-user)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg></span>
-            <span class="when">Day 1</span>
-            <h3>Gracie speaks her request</h3>
-            <p>Using voice input, she explains that she can’t hold a hair tie open while pulling her hair through it with one hand.</p>
-          </li>
-          <li class="reveal">
-            <span class="tl-dot" style="background:var(--c-symbio)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg></span>
-            <span class="when">Day 2</span>
-            <h3>Symbio finds a design and a maker</h3>
-            <p>River had already shared a one-handed hair-tie ring. Symbio matches Gracie with Trevor, a student maker at Olin College.</p>
-          </li>
-          <li class="reveal">
-            <span class="tl-dot" style="background:var(--c-maker)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></span>
-            <span class="when">Weeks 1–2</span>
-            <h3>Two weeks of prototyping over Zoom</h3>
-            <p>Trevor measures Gracie’s finger on video and adjusts the ring’s size and lip, then ships version 1.</p>
-            <div class="versions">
-              <div class="version"><img src="assets/img/ring-v1-red.png" alt=""><div><b>Version 1</b>Lip too thin, slipped</div></div>
-            </div>
-          </li>
-          <li class="reveal">
-            <span class="tl-dot" style="background:var(--c-review)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
-            <span class="when">Week 3</span>
-            <h3>Feedback, review and version 2</h3>
-            <p>Gracie sends the prototype back with notes. Trevor widens the lip, and an occupational therapist approves the fit.</p>
-            <div class="versions">
-              <div class="version"><img src="assets/img/ring-v2-yellow.png" alt=""><div><b>Version 2</b>Wider flare, softer edge</div></div>
-            </div>
-          </li>
-          <li class="reveal">
-            <span class="tl-dot" style="background:var(--c-hacker)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
-            <span class="when">Week 4</span>
-            <h3>Delivered, and shared back</h3>
-            <p>Gracie keeps the final ring. Trevor’s improvements go back into River’s design page, so the next person starts further ahead.</p>
-          </li>
+          <li><span class="tl-dot" style="background:var(--c-user)">1</span><h3>Gracie submits a request</h3><p>She struggles to tie her hair with one arm.</p></li>
+          <li><span class="tl-dot" style="background:var(--c-symbio)">2</span><h3>Symbio connects the team</h3><p>River already posted a one-handed hair-tie ring. Trevor, a student passionate about accessibility tech, takes on the request.</p></li>
+          <li><span class="tl-dot" style="background:var(--c-maker)">3</span><h3>Two weeks of prototyping over Zoom</h3><p>Trevor ships a prototype. Gracie gives feedback and sends it back.</p>
+            <div class="versions"><div class="version"><img src="assets/img/ring-v1-red.png" alt=""><div><b>Version 1</b>First prototype</div></div></div></li>
+          <li><span class="tl-dot" style="background:var(--c-review)">4</span><h3>Reviewed, then delivered</h3><p>A reviewer checks the updated ring for quality, and Gracie gets the final version.</p>
+            <div class="versions"><div class="version"><img src="assets/img/ring-v2-yellow.png" alt=""><div><b>Version 2</b>Final ring</div></div></div></li>
         </ol>
       </div>
     </div>
   </section>
 
-  <!-- ============ FEATURED DESIGNS ============ -->
   <section class="bg-cream">
     <div class="wrap">
       <div class="section-head">
         <div>
           <span class="eyebrow">Community designs</span>
-          <h2>Proven ideas, ready to fit you</h2>
-          <p>Every design started with someone solving their own problem. Pick one as-is or ask a maker to adjust it.</p>
+          <h2>Start from an existing idea</h2>
+          <p>Designs posted by disability hackers, ready for a student maker to adapt.</p>
         </div>
         <a class="btn btn-ghost" href="designs.html">See all designs</a>
       </div>
+
       <div class="design-grid" data-featured-designs></div>
     </div>
   </section>
 
-  <!-- ============ REVIEW / QUALITY ============ -->
-  <section>
-    <div class="wrap media-split">
-      <div class="photo reveal"><img src="assets/img/fitting.jpg" alt="An occupational therapist fitting a hand orthotic on a patient's wrist"></div>
-      <div>
-        <span class="eyebrow">Quality you can trust</span>
-        <h2>A student prototype isn’t finished until a professional says so</h2>
-        <p class="lead" style="margin-bottom:1.5rem">Makerspace staff told us that “printing something that looks good” isn’t the same as making something people can rely on. So every Symbio tool goes through review.</p>
-        <ul class="checks">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b style="color:var(--ink)">Fit &amp; comfort check</b> by a licensed occupational therapist</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b style="color:var(--ink)">Material &amp; strength standards</b> for each printed part</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b style="color:var(--ink)">Repairs and remakes</b> covered for a full year, even after the semester ends</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ SPLIT CTA ============ -->
-  <section class="bg-cream">
+  <section class="section-tight">
     <div class="wrap">
-      <div class="section-head center" style="justify-content:center">
-        <div>
-          <span class="eyebrow">Get involved</span>
-          <h2>Have a workshop, or a clever fix?</h2>
-        </div>
-      </div>
-      <div class="split">
-        <div class="split-card reveal">
-          <img src="assets/img/makerspace-printers.jpg" alt="">
-          <div class="sc-body">
-            <span class="tag tag-solid-maker" style="margin-bottom:.85rem">Makers &amp; universities</span>
-            <h3>Build for real people, for course credit</h3>
-            <p>Claim open requests, work directly with users, and earn stipends funded by our grant partners.</p>
-            <a class="btn btn-light" href="makers.html">Browse open requests</a>
-          </div>
-        </div>
-        <div class="split-card reveal">
-          <img src="assets/img/sketching.jpg" alt="">
-          <div class="sc-body">
-            <span class="tag tag-solid-hacker" style="margin-bottom:.85rem">Disability hackers</span>
-            <h3>Share your solution, keep your credit</h3>
-            <p>Post a design once and see it rebuilt and improved for people across the region. Your name stays on every version.</p>
-            <a class="btn btn-light" href="makers.html#share">Share a design</a>
-          </div>
-        </div>
+      <div class="sponsor-strip">
+        <span class="eyebrow plain">Supported by</span>
+        <ul class="sponsors" role="list"><li class="sponsor"><span class="sp-mark" style="background:#5ba3ff"><svg viewBox="0 0 24 24" fill="none" stroke="#17154a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 12 4l8 16z"/></svg></span><span>Northwind Polymers</span></li><li class="sponsor"><span class="sp-mark" style="background:#ff9c98"><svg viewBox="0 0 24 24" fill="none" stroke="#17154a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span><span>Brightline Robotics</span></li><li class="sponsor"><span class="sp-mark" style="background:#96f2cf"><svg viewBox="0 0 24 24" fill="none" stroke="#17154a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-8-5-8-11a5 5 0 0 1 8-3 5 5 0 0 1 8 3c0 6-8 11-8 11z"/></svg></span><span>Kestrel Health</span></li><li class="sponsor"><span class="sp-mark" style="background:#ffe58f"><svg viewBox="0 0 24 24" fill="none" stroke="#17154a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3 11v3h6v-3a6 6 0 0 0-3-11zM9 21h6"/></svg></span><span>Lumen Filament Co.</span></li><li class="sponsor"><span class="sp-mark" style="background:#e3a8f2"><svg viewBox="0 0 24 24" fill="none" stroke="#17154a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c3 0 3-2 6-2s3 2 6 2 3-2 6-2M3 12c3 0 3-2 6-2s3 2 6 2 3-2 6-2"/></svg></span><span>Harborview Mutual</span></li><li class="sponsor"><span class="sp-mark" style="background:#7ed957"><svg viewBox="0 0 24 24" fill="none" stroke="#17154a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 21 12 12 21 3 12z"/></svg></span><span>Meridian Supply</span></li></ul>
+        <p class="note">These companies are fictional, shown as examples for this prototype.</p>
       </div>
     </div>
   </section>
 
-  <!-- ============ TESTIMONIALS ============ -->
-  <section class="bg-navy">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">From the community</span>
-          <h2>Everyone gets something out of it</h2>
-        </div>
-      </div>
-      <div class="testimonials">
-        <figure class="testimonial reveal" style="margin:0">
-          <div>
-            <span class="tag tag-solid-user">User</span>
-            <p>“I’ve bought four jar openers off the internet. Leo’s was the first one sized for my hands, and he asked what I actually cook.”</p>
-          </div>
-          <figcaption class="quote-by"><img src="assets/img/p-margaret.jpg" alt=""><div><strong>Margaret, 68</strong><span>Rheumatoid arthritis · Worcester, MA</span></div></figcaption>
-        </figure>
-        <figure class="testimonial reveal" style="margin:0">
-          <div>
-            <span class="tag tag-solid-maker">Student maker</span>
-            <p>“Personal projects die when classes get busy. With a real person waiting and a course deadline, I actually finished, and it was the best thing I built all year.”</p>
-          </div>
-          <figcaption class="quote-by"><img src="assets/img/p-leo.jpg" alt=""><div><strong>Leo M.</strong><span>Mechanical engineering, class of ’27</span></div></figcaption>
-        </figure>
-        <figure class="testimonial reveal" style="margin:0">
-          <div>
-            <span class="tag tag-solid-review">Reviewer</span>
-            <p>“I try low-tech fixes before expensive devices. Symbio gives me a library of tested low-cost tools, and someone who can adjust them.”</p>
-          </div>
-          <figcaption class="quote-by"><img src="assets/img/p-priya.jpg" alt=""><div><strong>Priya S., OTR/L</strong><span>Outpatient occupational therapist</span></div></figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CTA ============ -->
-  <section>
+  <section style="padding-top:0">
     <div class="wrap">
       <div class="cta-band">
         <img class="ring-deco" src="assets/img/ring-v2-yellow.png" alt="">
-        <h2>What’s one thing you wish were easier?</h2>
-        <p>Tell us in your own words. Typing is optional. Speak your request, and we’ll handle the details.</p>
+        <h2>What's one thing you wish were easier?</h2>
+        <p>Tell us in your own words. You can speak instead of typing.</p>
         <div class="hero-actions">
           <a class="btn btn-sky btn-lg" href="request.html">Request a tool</a>
-          <a class="btn btn-outline-light btn-lg" href="designs.html">Browse designs</a>
+          <a class="btn btn-outline-light btn-lg" href="makers.html">I want to build</a>
         </div>
       </div>
     </div>
   </section>
+
 </main>
 
 <footer class="site-footer">
@@ -413,25 +251,24 @@
           <svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true"><defs><clipPath id="lmf"><circle cx="14" cy="18" r="8"/></clipPath></defs><rect width="36" height="36" rx="10" fill="#2e2b7d"/><circle cx="14" cy="18" r="8" fill="#9edcff"/><circle cx="22" cy="18" r="8" fill="#ff9c98"/><circle cx="22" cy="18" r="8" fill="#e3a8f2" clip-path="url(#lmf)"/></svg>
           <span class="logo-word">SYMBIO</span>
         </a>
-        <p style="margin-top:1rem;max-width:340px">A community platform connecting people with limited hand mobility, disability hackers, and university makers.</p>
-        <div class="role-dots" aria-hidden="true"><span style="background:var(--c-user)"></span><span style="background:var(--c-symbio)"></span><span style="background:var(--c-maker)"></span><span style="background:var(--c-review)"></span><span style="background:var(--c-hacker)"></span><span style="background:var(--c-fund)"></span></div>
+        <p style="margin-top:1rem;max-width:340px">A community platform connecting people with limited hand mobility, disability hackers, and student makers.</p>
       </div>
       <div>
         <h4>Get a tool</h4>
-        <ul><li><a href="request.html">Request a tool</a></li><li><a href="designs.html">Browse designs</a></li><li><a href="index.html#how">How it works</a></li></ul>
+        <ul><li><a href="request.html">Request a tool</a></li><li><a href="designs.html">Browse designs</a></li><li><a href="my-tool.html">My tool</a></li></ul>
       </div>
       <div>
         <h4>Contribute</h4>
-        <ul><li><a href="makers.html">Open requests</a></li><li><a href="makers.html#share">Share a design</a></li><li><a href="makers.html#courses">Partner a course</a></li></ul>
+        <ul><li><a href="makers.html#board">Open requests</a></li><li><a href="makers.html#share">Share a design</a></li><li><a href="about.html#sponsors">Sponsor Symbio</a></li></ul>
       </div>
       <div>
         <h4>Symbio</h4>
-        <ul><li><a href="about.html">About us</a></li><li><a href="about.html#funding">Funding</a></li><li><a href="about.html#accessibility">Accessibility</a></li></ul>
+        <ul><li><a href="about.html">About</a></li><li><a href="about.html#requirements">Design requirements</a></li><li><a href="credits.html">Photo credits</a></li></ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Symbio. A Technology, Accessibility &amp; Design project at Olin College of Engineering.</span>
-      <span>Designed to meet WCAG 2.1 AA · <a href="credits.html">Photo credits</a></span>
+      <span>&copy; 2026 Symbio. A student project for Technology, Accessibility &amp; Design at Olin College of Engineering.</span>
+      <span>Built toward WCAG 2.1 AA</span>
     </div>
   </div>
 </footer>

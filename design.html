@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>One-handed hair-tie ring | Symbio</title>
-  <meta name="description" content="A finger ring with a flared lip that holds a hair tie open so you can make a ponytail with one hand.">
+  <meta name="description" content="A community design on Symbio.">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
 
 <div class="utility">
   <div class="wrap">
-    <p>Custom tools for people with limited hand mobility. Built by students, reviewed by occupational therapists.</p>
+    <p><b>Student prototype.</b> People, requests and sponsors shown on this site are examples.</p>
     <div class="tools" role="group" aria-label="Accessibility options">
       <button class="util-btn" type="button" data-a11y="text" aria-pressed="false"><b aria-hidden="true">A+</b> <span class="lbl">Larger text</span></button>
       <button class="util-btn" type="button" data-a11y="contrast" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor"/></svg> High contrast</button>
@@ -37,51 +37,38 @@
     </button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="index.html#how">How it works</a>
-      <a href="designs.html" aria-current="page">Browse designs</a>
+      <a href="designs.html" aria-current="page">Designs</a>
       <a href="makers.html">For makers</a>
+      <a href="my-tool.html">My tool</a>
       <a href="about.html">About</a>
       <a class="btn btn-sm" href="request.html">Request a tool</a>
     </nav>
   </div>
 </header>
+
 <main id="main">
+
   <section style="padding-top:2.25rem">
     <div class="wrap">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="designs.html">Designs</a><span aria-hidden="true">/</span><span id="crumbCat">Personal care</span></nav>
-
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="designs.html">Designs</a><span aria-hidden="true">/</span><span id="crumbTitle">One-handed hair-tie ring</span></nav>
       <div class="detail">
-        <!-- Gallery -->
         <div>
           <div class="gallery-main" id="galleryMain" style="background:var(--t-review)">
-            <span class="badge-review" id="reviewBadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg> Reviewed by an occupational therapist</span>
-            <img id="mainImg" src="assets/img/ring-v2-yellow.png" alt="Yellow 3D-printed ring with a wide flared lip, version 2">
+            <img id="mainImg" src="assets/img/ring-v2-yellow.png" alt="Yellow 3D-printed ring with a wide flared lip">
           </div>
           <div class="thumbs" id="thumbs" role="group" aria-label="Product images">
-            <button class="thumb" type="button" aria-pressed="true" data-src="assets/img/ring-v2-yellow.png" data-alt="Yellow 3D-printed ring with a wide flared lip, version 2" data-bg="--t-review"><img src="assets/img/ring-v2-yellow.png" alt="Version 2, yellow"></button>
-            <button class="thumb" type="button" aria-pressed="false" data-src="assets/img/ring-v1-red.png" data-alt="Red 3D-printed ring, version 1 prototype" data-bg="--t-maker"><img src="assets/img/ring-v1-red.png" alt="Version 1, red"></button>
-            <button class="thumb cover" type="button" aria-pressed="false" data-src="assets/img/ring-in-use.png" data-alt="A hand wearing the ring on the middle finger with a hair elastic stretched around the fingers" data-bg="--t-user"><img src="assets/img/ring-in-use.png" alt="Ring in use on a hand"></button>
-            <button class="thumb cover" type="button" aria-pressed="false" data-src="assets/img/makerspace-printers.jpg" data-alt="A row of 3D printers in a university makerspace" data-bg="--cream" data-cover="1"><img src="assets/img/makerspace-printers.jpg" alt="Printed at a partner makerspace"></button>
+            <button class="thumb" type="button" aria-pressed="true" data-src="assets/img/ring-v2-yellow.png" data-alt="Yellow 3D-printed ring with a wide flared lip" data-bg="--t-review"><img src="assets/img/ring-v2-yellow.png" alt="Version 2"></button>
+            <button class="thumb" type="button" aria-pressed="false" data-src="assets/img/ring-v1-red.png" data-alt="Red 3D-printed ring, version 1 prototype" data-bg="--t-maker"><img src="assets/img/ring-v1-red.png" alt="Version 1"></button>
+            <button class="thumb cover" type="button" aria-pressed="false" data-src="assets/img/ring-in-use.png" data-alt="A hand wearing the ring with a hair elastic stretched around the fingers" data-bg="--t-user"><img src="assets/img/ring-in-use.png" alt="Ring in use"></button>
           </div>
         </div>
 
-        <!-- Info -->
         <div class="detail-info">
-          <span class="dc-cat" id="cat" style="font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Personal care</span>
+          <span class="dc-cat" id="cat">Personal care</span>
           <h1 id="title">One-handed hair-tie ring</h1>
-          <div class="rating">
-            <span class="stars" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .7-5.3 4.8 1.6 7L12 17.5 5.7 21.1l1.6-7L2 9.3l7-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .7-5.3 4.8 1.6 7L12 17.5 5.7 21.1l1.6-7L2 9.3l7-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .7-5.3 4.8 1.6 7L12 17.5 5.7 21.1l1.6-7L2 9.3l7-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .7-5.3 4.8 1.6 7L12 17.5 5.7 21.1l1.6-7L2 9.3l7-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .7-5.3 4.8 1.6 7L12 17.5 5.7 21.1l1.6-7L2 9.3l7-.7z"/></svg>
-            </span>
-            <span><b style="color:var(--ink)">4.9</b> from 28 users</span><span aria-hidden="true">·</span><span id="builds">34 built and delivered</span>
-          </div>
           <p class="lead" id="desc" style="font-size:1.08rem">A finger ring with a flared lip that holds a hair tie open so you can make a ponytail with one hand.</p>
-
-          <form class="price-box" action="request.html" method="get" id="orderForm">
+          <form class="price-box" action="request.html" method="get">
             <input type="hidden" name="design" id="designField" value="hair-tie-ring">
-            <div class="price-row">
-              <div class="price" id="price">Free <small>during our pilot</small></div>
-              <span class="tag tag-fund">Materials &amp; shipping covered</span>
-            </div>
             <fieldset class="option-group">
               <legend>Which hand will use it?</legend>
               <div class="seg">
@@ -90,120 +77,55 @@
                 <label><input type="radio" name="hand" value="Not sure"><span>Not sure</span></label>
               </div>
             </fieldset>
-            <fieldset class="option-group">
-              <legend>Size</legend>
-              <div class="seg">
-                <label><input type="radio" name="size" value="Standard" checked><span>Standard</span></label>
-                <label><input type="radio" name="size" value="Custom fit"><span>Custom fit by video call</span></label>
-              </div>
-            </fieldset>
-            <fieldset class="option-group">
-              <legend>Color</legend>
-              <div class="seg">
-                <label><input type="radio" name="color" value="Sunflower" checked><span><i class="swatch" style="background:#f7d21a"></i>Sunflower</span></label>
-                <label><input type="radio" name="color" value="Coral"><span><i class="swatch" style="background:#ff8f8a"></i>Coral</span></label>
-                <label><input type="radio" name="color" value="Sky"><span><i class="swatch" style="background:#8fd3ff"></i>Sky</span></label>
-                <label><input type="radio" name="color" value="Mint"><span><i class="swatch" style="background:#8eecc6"></i>Mint</span></label>
-              </div>
-            </fieldset>
-            <div class="hero-actions" style="margin-top:1.25rem">
-              <button class="btn btn-lg" type="submit" style="flex:1">Request this tool</button>
-              <button class="btn btn-lg btn-ghost" type="button" id="saveBtn" aria-pressed="false">Save</button>
-            </div>
-            <p style="margin:.9rem 0 0;font-size:.9rem;color:var(--muted)">Usually arrives in 2–3 weeks. Prototype and return shipping are prepaid.</p>
+            <button class="btn btn-lg" type="submit" style="width:100%;margin-top:1.25rem">Request this tool</button>
+            <p style="margin:.9rem 0 0;font-size:.9rem;color:var(--muted)">A student maker adjusts it to you, and you try a prototype at home first.</p>
           </form>
-
-          <div class="people-row">
-            <div class="pr"><img id="designerImg" src="assets/img/river.png" alt=""><div><strong id="designerName">River</strong><span id="designerRole">Original designer · disability hacker</span></div><span class="tag tag-hacker">Designer</span></div>
-            <div class="pr"><img src="assets/img/trevor.png" alt=""><div><strong>Trevor + 11 student makers</strong><span>Olin College · Northeastern · WPI</span></div><span class="tag tag-maker">Makers</span></div>
-            <div class="pr"><img src="assets/img/p-priya.jpg" alt=""><div><strong>Priya S., OTR/L</strong><span>Reviewed for fit, skin safety and durability</span></div><span class="tag tag-review">Reviewer</span></div>
+          <div class="people-row" id="people">
+            <div class="pr"><img id="designerImg" src="assets/img/river.png" alt=""><div><strong id="designerName">River</strong><span>Original designer</span></div><span class="tag tag-hacker">Designer</span></div>
+            <div class="pr" id="makerRow"><img src="assets/img/trevor.png" alt=""><div><strong>Trevor</strong><span>Student maker, Olin College</span></div><span class="tag tag-maker">Maker</span></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Tabs -->
   <section style="padding-top:0">
     <div class="wrap">
       <div class="tabs-row" role="tablist" aria-label="Design details">
         <button class="tab-btn" role="tab" id="t1" aria-controls="p1" aria-selected="true">Overview</button>
-        <button class="tab-btn" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Iteration history</button>
+        <button class="tab-btn" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Versions</button>
         <button class="tab-btn" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Build files</button>
-        <button class="tab-btn" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Reviews (28)</button>
       </div>
-
       <div class="tab-panel" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">
-        <div class="two-col">
-          <div id="overviewText">
-            <h2 style="font-size:1.6rem">How it works</h2>
-            <p>Slip the ring onto any finger of your working hand and stretch a hair tie over the flared lip. The lip holds the tie open, so your hand is free to gather your hair. Pull the hair through the open tie, then roll the tie off the lip to tighten it. No second hand needed.</p>
-            <h3 style="margin-top:1.75rem">Who it helps</h3>
-            <ul class="checks">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>People with one-sided weakness after a stroke</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Anyone with an upper-limb difference</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>People recovering from shoulder, arm or hand surgery</li>
-            </ul>
-            <h3 style="margin-top:1.75rem">From the designer</h3>
-            <p id="designerNote">“I made the first one for myself after a wrist injury and kept improving it. I’d rather people use it than have it sit in a folder on my laptop.” — River</p>
-          </div>
-          <div>
-            <div class="card">
-              <h3 style="font-size:1.1rem">Specifications</h3>
-              <table class="spec-table">
-                <tr><th scope="row">Material</th><td id="specMat">PETG, or TPU for a softer feel</td></tr>
-                <tr><th scope="row">Print time</th><td id="specTime">About 40 minutes</td></tr>
-                <tr><th scope="row">Material cost</th><td id="specCost">Under $1</td></tr>
-                <tr><th scope="row">Adjustable for you</th><td id="specAdj">Ring diameter, lip width, edge softness</td></tr>
-                <tr><th scope="row">Build difficulty</th><td>Beginner</td></tr>
-                <tr><th scope="row">License</th><td>Open (CC BY 4.0). The designer is always credited.</td></tr>
-              </table>
-            </div>
-          </div>
+        <div id="overviewText" style="max-width:720px">
+          <h2 style="font-size:1.5rem">How it works</h2>
+          <p>Slip the ring onto a finger and stretch a hair tie over the flared lip. The lip holds the tie open, so your hand is free to gather your hair. Pull the hair through, then roll the tie off the lip to tighten it.</p>
         </div>
       </div>
-
       <div class="tab-panel" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden>
-        <h2 style="font-size:1.6rem">Every build makes the design better</h2>
-        <p class="lead" style="margin-bottom:1.75rem">Each time a maker adjusts this design for a new person, the changes are documented and shared back here.</p>
+        <p class="lead" style="margin-bottom:1.5rem;max-width:720px">When a maker adjusts a design for someone, the changes are shared back here so the next person starts further ahead.</p>
         <div class="iter" id="iterCards">
-          <div class="iter-card">
-            <div class="ic-img" style="background:var(--t-maker)"><img src="assets/img/ring-v1-red.png" alt="Version 1, red ring"></div>
-            <div class="ic-body"><span class="tag tag-maker">Version 1 · Trevor</span><h3 style="margin:.6rem 0 0;font-size:1.05rem">First fitted prototype for Gracie</h3>
-              <ul><li>Sized from a video-call finger measurement</li><li>Hair tie slipped off the thin lip</li><li>Gracie returned it with notes after 4 days</li></ul></div>
-          </div>
-          <div class="iter-card">
-            <div class="ic-img" style="background:var(--t-review)"><img src="assets/img/ring-v2-yellow.png" alt="Version 2, yellow ring"></div>
-            <div class="ic-body"><span class="tag tag-review">Version 2 · Current</span><h3 style="margin:.6rem 0 0;font-size:1.05rem">Wider flare, rounded edge</h3>
-              <ul><li>Lip flare widened from 6 mm to 11 mm</li><li>Edge rounded for skin comfort (OT request)</li><li>Approved by reviewer · now the default</li></ul></div>
-          </div>
+          <div class="iter-card"><div class="ic-img" style="background:var(--t-maker)"><img src="assets/img/ring-v1-red.png" alt=""></div>
+            <div class="ic-body"><span class="tag tag-maker">Version 1 · Trevor</span><h3 style="margin:.6rem 0 0;font-size:1.05rem">First prototype for Gracie</h3><p style="margin:.4rem 0 0">Sent to Gracie to try. She shared feedback and sent it back.</p></div></div>
+          <div class="iter-card"><div class="ic-img" style="background:var(--t-review)"><img src="assets/img/ring-v2-yellow.png" alt=""></div>
+            <div class="ic-body"><span class="tag tag-review">Version 2 · Current</span><h3 style="margin:.6rem 0 0;font-size:1.05rem">Updated from Gracie's feedback</h3><p style="margin:.4rem 0 0">Checked by a reviewer for quality before delivery.</p></div></div>
         </div>
       </div>
-
       <div class="tab-panel" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden>
         <div class="two-col">
           <div>
-            <h2 style="font-size:1.6rem">Files for makers</h2>
-            <p class="lead" style="margin-bottom:1.5rem">Claim a request to get the parametric source, so you can fit the design to a specific person.</p>
+            <h2 style="font-size:1.5rem">Files for makers</h2>
+            <p class="lead" style="margin-bottom:1.5rem">Makers get the design files after claiming a request.</p>
             <ul class="file-list">
-              <li><span class="file-ico">STL</span><div><b id="f1">hair-tie-ring_v2_standard.stl</b><span>Ready to print · 1.2 MB</span></div><a class="btn btn-sm btn-ghost" href="makers.html">Makers only</a></li>
-              <li><span class="file-ico" style="background:var(--t-hacker)">CAD</span><div><b id="f2">hair-tie-ring_parametric.scad</b><span>Edit diameter, lip width and edge radius</span></div><a class="btn btn-sm btn-ghost" href="makers.html">Makers only</a></li>
-              <li><span class="file-ico" style="background:var(--t-review)">PDF</span><div><b>Fitting &amp; measuring guide</b><span>How to measure over video · 4 pages</span></div><a class="btn btn-sm btn-ghost" href="makers.html">Makers only</a></li>
+              <li><span class="file-ico">STL</span><div><b id="f1">hair_tie_ring.stl</b><span>Ready to print</span></div><a class="btn btn-sm btn-ghost" href="makers.html#board">Makers only</a></li>
+              <li><span class="file-ico" style="background:var(--t-hacker)">CAD</span><div><b id="f2">hair_tie_ring_source</b><span>Editable source file</span></div><a class="btn btn-sm btn-ghost" href="makers.html#board">Makers only</a></li>
             </ul>
           </div>
           <div class="card" style="background:var(--t-user);border:0">
             <h3>Not a maker?</h3>
-            <p style="margin-bottom:1.25rem">You don’t need any of these files. Request the tool, and a student maker will handle the printing and fitting for you.</p>
+            <p style="margin-bottom:1.25rem">You don't need these files. Request the tool and a student maker handles the rest.</p>
             <a class="btn" href="request.html?design=hair-tie-ring" id="notMakerBtn">Request this tool</a>
           </div>
-        </div>
-      </div>
-
-      <div class="tab-panel" role="tabpanel" id="p4" aria-labelledby="t4" tabindex="0" hidden>
-        <div class="grid-3">
-          <figure class="card" style="margin:0"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><p style="margin:.6rem 0 1.25rem;color:var(--body)">“Second version clicked into place on the very first try. I do my own ponytail every morning now.”</p><figcaption class="quote-by"><img src="assets/img/gracie.png" alt="" style="object-position:top;background:var(--t-user)"><div><strong>Gracie</strong><span>Stroke survivor</span></div></figcaption></figure>
-          <figure class="card" style="margin:0"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><p style="margin:.6rem 0 1.25rem;color:var(--body)">“I was born without my left hand. The custom-fit video call took ten minutes and the ring fit perfectly.”</p><figcaption class="quote-by"><img src="assets/img/p-elena.jpg" alt=""><div><strong>Elena R.</strong><span>Upper-limb difference</span></div></figcaption></figure>
-          <figure class="card" style="margin:0"><span class="stars" aria-label="4 out of 5 stars">★★★★☆</span><p style="margin:.6rem 0 1.25rem;color:var(--body)">“Works great with thin elastics. I asked for the softer TPU version for thick scrunchies, and that one’s even better.”</p><figcaption class="quote-by"><img src="assets/img/p-margaret.jpg" alt=""><div><strong>Margaret</strong><span>Arthritis in both hands</span></div></figcaption></figure>
         </div>
       </div>
     </div>
@@ -211,11 +133,13 @@
 
   <section class="bg-cream">
     <div class="wrap">
-      <div class="section-head"><div><h2>You might also need</h2></div><a class="btn btn-ghost" href="designs.html">All designs</a></div>
+      <div class="section-head"><div><h2>Similar designs</h2></div><a class="btn btn-ghost" href="designs.html">All designs</a></div>
       <div class="design-grid" id="related"></div>
     </div>
   </section>
+
 </main>
+
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
@@ -224,25 +148,24 @@
           <svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true"><defs><clipPath id="lmf"><circle cx="14" cy="18" r="8"/></clipPath></defs><rect width="36" height="36" rx="10" fill="#2e2b7d"/><circle cx="14" cy="18" r="8" fill="#9edcff"/><circle cx="22" cy="18" r="8" fill="#ff9c98"/><circle cx="22" cy="18" r="8" fill="#e3a8f2" clip-path="url(#lmf)"/></svg>
           <span class="logo-word">SYMBIO</span>
         </a>
-        <p style="margin-top:1rem;max-width:340px">A community platform connecting people with limited hand mobility, disability hackers, and university makers.</p>
-        <div class="role-dots" aria-hidden="true"><span style="background:var(--c-user)"></span><span style="background:var(--c-symbio)"></span><span style="background:var(--c-maker)"></span><span style="background:var(--c-review)"></span><span style="background:var(--c-hacker)"></span><span style="background:var(--c-fund)"></span></div>
+        <p style="margin-top:1rem;max-width:340px">A community platform connecting people with limited hand mobility, disability hackers, and student makers.</p>
       </div>
       <div>
         <h4>Get a tool</h4>
-        <ul><li><a href="request.html">Request a tool</a></li><li><a href="designs.html">Browse designs</a></li><li><a href="index.html#how">How it works</a></li></ul>
+        <ul><li><a href="request.html">Request a tool</a></li><li><a href="designs.html">Browse designs</a></li><li><a href="my-tool.html">My tool</a></li></ul>
       </div>
       <div>
         <h4>Contribute</h4>
-        <ul><li><a href="makers.html">Open requests</a></li><li><a href="makers.html#share">Share a design</a></li><li><a href="makers.html#courses">Partner a course</a></li></ul>
+        <ul><li><a href="makers.html#board">Open requests</a></li><li><a href="makers.html#share">Share a design</a></li><li><a href="about.html#sponsors">Sponsor Symbio</a></li></ul>
       </div>
       <div>
         <h4>Symbio</h4>
-        <ul><li><a href="about.html">About us</a></li><li><a href="about.html#funding">Funding</a></li><li><a href="about.html#accessibility">Accessibility</a></li></ul>
+        <ul><li><a href="about.html">About</a></li><li><a href="about.html#requirements">Design requirements</a></li><li><a href="credits.html">Photo credits</a></li></ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Symbio. A Technology, Accessibility &amp; Design project at Olin College of Engineering.</span>
-      <span>Designed to meet WCAG 2.1 AA · <a href="credits.html">Photo credits</a></span>
+      <span>&copy; 2026 Symbio. A student project for Technology, Accessibility &amp; Design at Olin College of Engineering.</span>
+      <span>Built toward WCAG 2.1 AA</span>
     </div>
   </div>
 </footer>
@@ -254,60 +177,32 @@
   const id = new URLSearchParams(location.search).get('id') || 'hair-tie-ring';
   const d = DESIGNS.find(x => x.id === id) || DESIGNS[0];
   const $ = s => document.getElementById(s);
-
-  /* Fill in from catalog for designs other than the hair-tie ring */
   if (d.id !== 'hair-tie-ring') {
     const p = PEOPLE[d.by];
     document.title = d.title + ' | Symbio';
-    $('crumbCat').textContent = d.cat; $('cat').textContent = d.cat; $('title').textContent = d.title; $('desc').textContent = d.desc;
-    $('builds').textContent = d.builds + ' built and delivered';
-    $('designField').value = d.id;
-    $('notMakerBtn').href = 'request.html?design=' + d.id;
-    $('price').innerHTML = (d.cost.startsWith('$') ? d.cost + ' <small>materials, covered in pilot</small>' : 'Free <small>during our pilot</small>');
-    $('designerImg').src = p.img; $('designerName').textContent = p.name; $('designerRole').textContent = 'Original designer · ' + p.role.toLowerCase();
-    $('reviewBadge').style.display = d.reviewed ? '' : 'none';
-    $('galleryMain').style.background = 'var(' + d.tint + ')';
-    const mi = $('mainImg');
-    mi.src = d.photo; mi.alt = d.title + ' in use';
+    $('crumbTitle').textContent = d.title; $('cat').textContent = d.cat; $('title').textContent = d.title; $('desc').textContent = d.desc;
+    $('designField').value = d.id; $('notMakerBtn').href = 'request.html?design=' + d.id;
+    $('designerImg').src = p.img; $('designerName').textContent = p.name;
+    $('makerRow').remove();
+    $('galleryMain').style.background = 'var(--cream)';
+    const mi = $('mainImg'); mi.src = d.photo; mi.alt = d.title;
     mi.style.cssText = 'width:100%;height:100%;max-height:none;object-fit:cover;filter:none';
-    $('thumbs').innerHTML = `
-      <button class="thumb cover" type="button" aria-pressed="true" data-src="${d.photo}" data-alt="${d.title} in use" data-bg="--cream" data-cover="1"><img src="${d.photo}" alt="${d.title}"></button>
-      <button class="thumb cover" type="button" aria-pressed="false" data-src="assets/img/makerspace-printers.jpg" data-alt="A row of 3D printers in a university makerspace" data-bg="--cream" data-cover="1"><img src="assets/img/makerspace-printers.jpg" alt="Printed at a partner makerspace"></button>
-      <button class="thumb cover" type="button" aria-pressed="false" data-src="assets/img/fitting.jpg" data-alt="An occupational therapist checking the fit of a device on a hand" data-bg="--cream" data-cover="1"><img src="assets/img/fitting.jpg" alt="Fit check by an occupational therapist"></button>
-      <button class="thumb cover" type="button" aria-pressed="false" data-src="assets/img/sketching.jpg" data-alt="A maker sketching design drawings at a workbench" data-bg="--cream" data-cover="1"><img src="assets/img/sketching.jpg" alt="Design sketches"></button>`;
-    $('overviewText').innerHTML = `<h2 style="font-size:1.6rem">About this design</h2><p>${d.desc} It was first built by ${p.name} to solve a problem in their own daily routine, then shared on Symbio so others could use and adapt it.</p>
-      <h3 style="margin-top:1.75rem">What a maker can adjust for you</h3><p>Grip size and texture, handle length, which hand it’s set up for, and material stiffness. Makers usually confirm these with you on a short video call.</p>`;
-    $('specMat').textContent = 'PETG or PLA+, with TPU grip pads'; $('specTime').textContent = 'About 2 hours'; $('specCost').textContent = d.cost === 'Custom' ? 'Varies' : d.cost;
-    $('specAdj').textContent = 'Grip size, length, handedness, texture';
-    const slug = d.id.replace(/-/g, '_');
-    $('f1').textContent = slug + '_v3.stl'; $('f2').textContent = slug + '_parametric.scad';
-    $('iterCards').innerHTML = `<div class="card"><span class="tag tag-maker">Version 3 · Current</span><h3 style="margin:.6rem 0 .3rem;font-size:1.05rem">Larger grip pads, non-slip base</h3><p>Grip area increased after feedback from users with arthritis. Reviewed and approved.</p></div>
-      <div class="card"><span class="tag tag-hacker">Version 1 · ${p.name}</span><h3 style="margin:.6rem 0 .3rem;font-size:1.05rem">Original design</h3><p>First posted to Symbio with photos, measurements and the reasoning behind each feature.</p></div>`;
+    $('thumbs').remove();
+    $('overviewText').innerHTML = `<h2 style="font-size:1.5rem">About this design</h2><p>${d.desc}</p><p>A student maker can adjust things like size, grip and which hand it's set up for.</p>`;
+    $('iterCards').innerHTML = `<div class="card"><span class="tag tag-hacker">Version 1 · ${p.name}</span><h3 style="margin:.6rem 0 .3rem;font-size:1.05rem">Original design</h3><p>Posted to Symbio by the designer. Changes from future builds will appear here.</p></div>`;
+    const slug = d.id.replace(/-/g, '_'); $('f1').textContent = slug + '.stl'; $('f2').textContent = slug + '_source';
   }
-
-  /* Related */
-  const related = DESIGNS.filter(x => x.id !== d.id).sort((a, b) => (b.cat === d.cat) - (a.cat === d.cat) || b.builds - a.builds).slice(0, 3);
-  $('related').innerHTML = related.map(renderDesignCard).join('');
-
-  /* Gallery */
-  $('thumbs').addEventListener('click', e => {
+  $('related').innerHTML = DESIGNS.filter(x => x.id !== d.id).sort((a, b) => (b.cat === d.cat) - (a.cat === d.cat)).slice(0, 3).map(renderDesignCard).join('');
+  const th = $('thumbs');
+  if (th) th.addEventListener('click', e => {
     const t = e.target.closest('.thumb'); if (!t) return;
-    $('thumbs').querySelectorAll('.thumb').forEach(x => x.setAttribute('aria-pressed', x === t ? 'true' : 'false'));
-    const img = $('mainImg');
-    img.src = t.dataset.src; img.alt = t.dataset.alt;
+    th.querySelectorAll('.thumb').forEach(x => x.setAttribute('aria-pressed', x === t ? 'true' : 'false'));
+    const img = $('mainImg'); img.src = t.dataset.src; img.alt = t.dataset.alt;
     $('galleryMain').style.background = 'var(' + t.dataset.bg + ')';
-    if (t.dataset.cover) { img.style.cssText = 'width:100%;height:100%;max-height:none;object-fit:cover;filter:none'; }
-    else img.style.cssText = '';
   });
-
-  /* Tabs (WAI-ARIA pattern with arrow keys) */
   const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
   function select(tab) {
-    tabs.forEach(t => {
-      const on = t === tab;
-      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-    });
+    tabs.forEach(t => { const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')).hidden = !on; });
     tab.focus();
   }
   tabs.forEach((t, i) => {
@@ -316,14 +211,6 @@
       if (e.key === 'ArrowRight') select(tabs[(i + 1) % tabs.length]);
       if (e.key === 'ArrowLeft') select(tabs[(i - 1 + tabs.length) % tabs.length]);
     });
-  });
-
-  /* Save */
-  $('saveBtn').addEventListener('click', e => {
-    const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
-    e.currentTarget.setAttribute('aria-pressed', on);
-    e.currentTarget.textContent = on ? 'Saved' : 'Save';
-    symbioToast(on ? 'Saved to your list' : 'Removed from your list');
   });
 })();
 </script>

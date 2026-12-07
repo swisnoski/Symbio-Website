@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Request a tool | Symbio</title>
-  <meta name="description" content="Tell Symbio about a daily task that's hard with limited hand mobility. Speak or type your request in about three minutes.">
+  <meta name="description" content="Describe a daily task that is hard, and Symbio connects you with a design and a student maker.">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
 
 <div class="utility">
   <div class="wrap">
-    <p>Custom tools for people with limited hand mobility. Built by students, reviewed by occupational therapists.</p>
+    <p><b>Student prototype.</b> People, requests and sponsors shown on this site are examples.</p>
     <div class="tools" role="group" aria-label="Accessibility options">
       <button class="util-btn" type="button" data-a11y="text" aria-pressed="false"><b aria-hidden="true">A+</b> <span class="lbl">Larger text</span></button>
       <button class="util-btn" type="button" data-a11y="contrast" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor"/></svg> High contrast</button>
@@ -37,19 +37,22 @@
     </button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="index.html#how">How it works</a>
-      <a href="designs.html">Browse designs</a>
+      <a href="designs.html">Designs</a>
       <a href="makers.html">For makers</a>
+      <a href="my-tool.html">My tool</a>
       <a href="about.html">About</a>
       <a class="btn btn-sm" href="request.html" aria-current="page">Request a tool</a>
     </nav>
   </div>
 </header>
+
 <main id="main">
+
   <section class="page-hero bg-cream" style="padding-bottom:2.5rem">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Request a tool</span></nav>
       <h1>Tell us what’s hard. We’ll find the people to fix it.</h1>
-      <p class="lead">About three minutes. Mostly tapping, and you can speak instead of typing. There’s no cost to you during our pilot.</p>
+      <p class="lead">Mostly tapping, and you can speak instead of typing.</p>
     </div>
   </section>
 
@@ -62,12 +65,6 @@
           <li><span class="p-num">3</span><span>Contact</span></li>
           <li><span class="p-num">4</span><span>Review</span></li>
         </ol>
-        <div class="help-box">
-          <strong>Prefer to talk to a person?</strong>
-          <p>Call us and we’ll fill this out with you.</p>
-          <a href="tel:+16175550142" style="font-weight:700;font-size:1.1rem">(617) 555-0142</a>
-          <p style="margin:.4rem 0 0;font-size:.85rem;color:var(--muted)">Mon–Fri, 9am–5pm ET</p>
-        </div>
       </aside>
 
       <div class="panel">
@@ -174,11 +171,6 @@
               <input class="input" id="contact" name="contact" type="tel" autocomplete="tel" inputmode="tel" style="max-width:420px">
             </div>
 
-            <div class="field">
-              <label for="zip">ZIP code <span class="hint">So we can match you with a nearby makerspace.</span></label>
-              <input class="input" id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" style="max-width:200px">
-            </div>
-
             <div class="choice-row">
               <label class="choice"><input type="checkbox" name="helper" value="yes" id="helper"><span class="c-box"><b>A family member or caregiver is helping me</b></span></label>
             </div>
@@ -192,7 +184,7 @@
             <p class="lead">You can change anything before sending.</p>
             <dl class="summary" id="summary"></dl>
             <div class="choice-row">
-              <label class="choice"><input type="checkbox" id="consent"><span class="c-box"><b>It’s OK for my maker and an occupational therapist to contact me about this request</b></span></label>
+              <label class="choice"><input type="checkbox" id="consent"><span class="c-box"><b>It’s OK for my maker and a reviewer to contact me about this request</b></span></label>
             </div>
             <p class="form-error" id="err4" role="alert">Please check the box so your maker can contact you.</p>
           </fieldset>
@@ -209,20 +201,22 @@
           <h2>Thank you<span id="sName"></span>. Your request is in.</h2>
           <p class="lead">Request number <b id="sNum" style="color:var(--ink)">SYM-26-0428</b>. We’ve saved everything, so you won’t need to repeat yourself.</p>
           <ol class="next-steps">
-            <li><span class="n">1</span><div><b>Within 2 days:</b> we match you with a community design and a student maker near you.</div></li>
-            <li><span class="n">2</span><div><b>Within a week:</b> your maker contacts you by <span id="sHow">phone</span> to talk through sizing.</div></li>
-            <li><span class="n">3</span><div><b>About 2 weeks later:</b> a prototype arrives by mail with a prepaid return label.</div></li>
-            <li><span class="n">4</span><div><b>Then:</b> you share feedback, an OT reviews the final version, and it’s yours to keep.</div></li>
+            <li><span class="n">1</span><div><b>Get connected:</b> Symbio looks for a community design and a student maker for your request.</div></li>
+            <li><span class="n">2</span><div><b>Talk it through:</b> your maker contacts you by <span id="sHow">phone</span> to understand what you need.</div></li>
+            <li><span class="n">3</span><div><b>Try it at home:</b> a prototype comes by mail. You try it, share feedback and send it back.</div></li>
+            <li><span class="n">4</span><div><b>Reviewed:</b> a reviewer checks the final version for quality, and it’s yours to keep.</div></li>
           </ol>
           <div class="hero-actions">
-            <a class="btn btn-lg" href="designs.html">Browse designs while you wait</a>
+            <a class="btn btn-lg" href="my-tool.html">Go to My tool</a>
             <a class="btn btn-lg btn-ghost" href="index.html">Back to home</a>
           </div>
         </div>
       </div>
     </div>
   </section>
+
 </main>
+
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
@@ -231,25 +225,24 @@
           <svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true"><defs><clipPath id="lmf"><circle cx="14" cy="18" r="8"/></clipPath></defs><rect width="36" height="36" rx="10" fill="#2e2b7d"/><circle cx="14" cy="18" r="8" fill="#9edcff"/><circle cx="22" cy="18" r="8" fill="#ff9c98"/><circle cx="22" cy="18" r="8" fill="#e3a8f2" clip-path="url(#lmf)"/></svg>
           <span class="logo-word">SYMBIO</span>
         </a>
-        <p style="margin-top:1rem;max-width:340px">A community platform connecting people with limited hand mobility, disability hackers, and university makers.</p>
-        <div class="role-dots" aria-hidden="true"><span style="background:var(--c-user)"></span><span style="background:var(--c-symbio)"></span><span style="background:var(--c-maker)"></span><span style="background:var(--c-review)"></span><span style="background:var(--c-hacker)"></span><span style="background:var(--c-fund)"></span></div>
+        <p style="margin-top:1rem;max-width:340px">A community platform connecting people with limited hand mobility, disability hackers, and student makers.</p>
       </div>
       <div>
         <h4>Get a tool</h4>
-        <ul><li><a href="request.html">Request a tool</a></li><li><a href="designs.html">Browse designs</a></li><li><a href="index.html#how">How it works</a></li></ul>
+        <ul><li><a href="request.html">Request a tool</a></li><li><a href="designs.html">Browse designs</a></li><li><a href="my-tool.html">My tool</a></li></ul>
       </div>
       <div>
         <h4>Contribute</h4>
-        <ul><li><a href="makers.html">Open requests</a></li><li><a href="makers.html#share">Share a design</a></li><li><a href="makers.html#courses">Partner a course</a></li></ul>
+        <ul><li><a href="makers.html#board">Open requests</a></li><li><a href="makers.html#share">Share a design</a></li><li><a href="about.html#sponsors">Sponsor Symbio</a></li></ul>
       </div>
       <div>
         <h4>Symbio</h4>
-        <ul><li><a href="about.html">About us</a></li><li><a href="about.html#funding">Funding</a></li><li><a href="about.html#accessibility">Accessibility</a></li></ul>
+        <ul><li><a href="about.html">About</a></li><li><a href="about.html#requirements">Design requirements</a></li><li><a href="credits.html">Photo credits</a></li></ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Symbio. A Technology, Accessibility &amp; Design project at Olin College of Engineering.</span>
-      <span>Designed to meet WCAG 2.1 AA · <a href="credits.html">Photo credits</a></span>
+      <span>&copy; 2026 Symbio. A student project for Technology, Accessibility &amp; Design at Olin College of Engineering.</span>
+      <span>Built toward WCAG 2.1 AA</span>
     </div>
   </div>
 </footer>
