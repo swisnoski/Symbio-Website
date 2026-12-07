@@ -39,8 +39,8 @@
       <a href="designs.html">Designs</a>
       <a href="makers.html">Open requests</a>
       <a href="messages.html" aria-current="page">Messages</a>
-      <a href="my-tool.html">My tool</a>
       <a href="about.html">About</a>
+      <a class="nav-account" href="signin.html" data-account-link>Sign in</a>
       <a class="btn btn-sm" href="request.html">Request a tool</a>
     </nav>
   </div>
@@ -57,7 +57,15 @@
   </section>
 
   <section style="padding-top:2.5rem">
-    <div class="wrap msg-layout">
+    <div class="wrap">
+      <div class="panel gate" data-signed-out hidden>
+        <span class="fn-ico" style="background:var(--t-user)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span>
+        <h2>Sign in to see your messages</h2>
+        <p class="lead">Your conversations with users and designers live here.</p>
+        <a class="btn btn-lg" href="signin.html" data-signin-link>Sign in</a>
+      </div>
+    </div>
+    <div class="wrap msg-layout" data-signed-in hidden>
       <div class="chat chat-page" aria-label="Conversation">
         <div class="chat-head">
           <div class="faces"><img src="assets/img/gracie.png" alt=""><img src="assets/img/river.png" alt=""><img src="assets/img/trevor.png" alt=""></div>
@@ -85,7 +93,6 @@
           <div class="pr"><img src="assets/img/river.png" alt=""><div><strong>River</strong><span>Original designer</span></div><span class="tag tag-hacker">Hacker</span></div>
           <div class="pr"><img src="assets/img/trevor.png" alt=""><div><strong>Trevor (you)</strong><span>Student maker</span></div><span class="tag tag-maker">Maker</span></div>
         </div>
-        <p class="note">Example conversation.</p>
       </aside>
     </div>
   </section>
@@ -104,15 +111,15 @@
       </div>
       <div>
         <h4>Need a tool</h4>
-        <ul><li><a href="request.html">Request a tool</a></li><li><a href="my-tool.html">My tool</a></li></ul>
+        <ul><li><a href="request.html">Request a tool</a></li><li><a href="designs.html">Browse designs</a></li></ul>
       </div>
       <div>
         <h4>Build</h4>
         <ul><li><a href="makers.html">Open requests</a></li><li><a href="messages.html">Messages</a></li></ul>
       </div>
       <div>
-        <h4>Designs</h4>
-        <ul><li><a href="designs.html">Browse designs</a></li><li><a href="share.html">Share a design</a></li></ul>
+        <h4>Account</h4>
+        <ul><li><a href="account.html">My account</a></li><li><a href="share.html">Share a design</a></li></ul>
       </div>
     </div>
     <div class="footer-bottom">
@@ -127,15 +134,21 @@
 <script>
 (function () {
   const body = document.getElementById('chatBody'), inp = document.getElementById('chatMsg');
+  const A = window.symbioAuth;
+  function add(txt) {
+    const m = document.createElement('div'); m.className = 'msg me';
+    m.innerHTML = '<img src="assets/img/trevor.png" alt=""><div class="bubble"><b>You</b><span></span></div>';
+    m.querySelector('span').textContent = txt;
+    body.appendChild(m);
+  }
+  A.store.get('chat', []).forEach(add);
   body.scrollTop = body.scrollHeight;
   symbioDictate(document.getElementById('chatMic'), inp, { replace: true });
   document.getElementById('chatForm').addEventListener('submit', e => {
     e.preventDefault();
     const txt = inp.value.trim(); if (!txt) return;
-    const m = document.createElement('div'); m.className = 'msg me';
-    m.innerHTML = '<img src="assets/img/trevor.png" alt=""><div class="bubble"><b>You</b><span></span></div>';
-    m.querySelector('span').textContent = txt;
-    body.appendChild(m); inp.value = ''; body.scrollTop = body.scrollHeight;
+    add(txt); A.store.set('chat', A.store.get('chat', []).concat(txt));
+    inp.value = ''; body.scrollTop = body.scrollHeight;
   });
 })();
 </script>

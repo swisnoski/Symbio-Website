@@ -39,8 +39,8 @@
       <a href="designs.html" aria-current="page">Designs</a>
       <a href="makers.html">Open requests</a>
       <a href="messages.html">Messages</a>
-      <a href="my-tool.html">My tool</a>
       <a href="about.html">About</a>
+      <a class="nav-account" href="signin.html" data-account-link>Sign in</a>
       <a class="btn btn-sm" href="request.html">Request a tool</a>
     </nav>
   </div>
@@ -58,19 +58,24 @@
 
   <section style="padding-top:2.5rem">
     <div class="wrap narrow">
-      <form class="panel" id="shareForm" novalidate>
+      <div class="panel gate" data-signed-out hidden>
+        <span class="fn-ico" style="background:var(--t-user)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg></span>
+        <h2>Sign in to share a design</h2>
+        <p class="lead">Your designs are saved to your account, with your name on them.</p>
+        <a class="btn btn-lg" href="signin.html" data-signin-link>Sign in</a>
+      </div>
+      <form class="panel" id="shareForm" novalidate data-signed-in hidden>
         <div class="field"><label for="dName">What is it called?</label><input class="input" id="dName" required placeholder="e.g. One-handed hair-tie ring"></div>
         <div class="field"><label for="dProblem">What problem does it solve?</label>
           <div class="textarea-wrap"><textarea class="textarea" id="dProblem" style="min-height:120px" aria-describedby="shareDict"></textarea><button class="dictate" type="button" id="dictShare" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg> Speak instead</button><span class="dictate-status" id="shareDict" aria-live="polite"></span></div></div>
         <div class="field"><label for="dFiles">Photos or files <span class="hint">Optional. JPG, PNG, STL or PDF</span></label><input class="input" id="dFiles" type="file" multiple style="padding:.9rem"></div>
-        <div class="field"><label for="dBy">Your name</label><input class="input" id="dBy" autocomplete="name" style="max-width:420px"></div>
         <div class="form-nav"><span></span><button class="btn btn-lg" type="submit">Post design</button></div>
       </form>
       <div class="panel" id="shareDone" hidden tabindex="-1">
         <div class="success-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
         <h2>Thanks! Your design is posted.</h2>
         <p class="lead">Makers can now find it and adapt it for people who request it.</p>
-        <div class="hero-actions" style="margin-top:1.5rem"><a class="btn btn-lg" href="designs.html">Browse designs</a></div>
+        <div class="hero-actions" style="margin-top:1.5rem"><a class="btn btn-lg" href="account.html">See it in My account</a></div>
       </div>
     </div>
   </section>
@@ -89,15 +94,15 @@
       </div>
       <div>
         <h4>Need a tool</h4>
-        <ul><li><a href="request.html">Request a tool</a></li><li><a href="my-tool.html">My tool</a></li></ul>
+        <ul><li><a href="request.html">Request a tool</a></li><li><a href="designs.html">Browse designs</a></li></ul>
       </div>
       <div>
         <h4>Build</h4>
         <ul><li><a href="makers.html">Open requests</a></li><li><a href="messages.html">Messages</a></li></ul>
       </div>
       <div>
-        <h4>Designs</h4>
-        <ul><li><a href="designs.html">Browse designs</a></li><li><a href="share.html">Share a design</a></li></ul>
+        <h4>Account</h4>
+        <ul><li><a href="account.html">My account</a></li><li><a href="share.html">Share a design</a></li></ul>
       </div>
     </div>
     <div class="footer-bottom">
@@ -117,6 +122,8 @@
     e.preventDefault();
     const n = document.getElementById('dName');
     if (!n.value.trim()) { n.focus(); symbioToast('Add a name for your design first.'); return; }
+    const A = window.symbioAuth;
+    A.store.set('designs', A.store.get('designs', []).concat({ name: n.value.trim(), problem: document.getElementById('dProblem').value.trim(), date: new Date().toLocaleDateString() }));
     form.hidden = true;
     const d = document.getElementById('shareDone'); d.hidden = false; d.focus();
   });

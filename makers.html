@@ -39,8 +39,8 @@
       <a href="designs.html">Designs</a>
       <a href="makers.html" aria-current="page">Open requests</a>
       <a href="messages.html">Messages</a>
-      <a href="my-tool.html">My tool</a>
       <a href="about.html">About</a>
+      <a class="nav-account" href="signin.html" data-account-link>Sign in</a>
       <a class="btn btn-sm" href="request.html">Request a tool</a>
     </nav>
   </div>
@@ -66,7 +66,6 @@
       </div>
       <p class="results-line" id="boardCount" aria-live="polite"></p>
       <div class="request-list" id="requests"></div>
-      <p class="note" style="margin-top:1.5rem">Requests shown are examples.</p>
     </div>
   </section>
 
@@ -84,15 +83,15 @@
       </div>
       <div>
         <h4>Need a tool</h4>
-        <ul><li><a href="request.html">Request a tool</a></li><li><a href="my-tool.html">My tool</a></li></ul>
+        <ul><li><a href="request.html">Request a tool</a></li><li><a href="designs.html">Browse designs</a></li></ul>
       </div>
       <div>
         <h4>Build</h4>
         <ul><li><a href="makers.html">Open requests</a></li><li><a href="messages.html">Messages</a></li></ul>
       </div>
       <div>
-        <h4>Designs</h4>
-        <ul><li><a href="designs.html">Browse designs</a></li><li><a href="share.html">Share a design</a></li></ul>
+        <h4>Account</h4>
+        <ul><li><a href="account.html">My account</a></li><li><a href="share.html">Share a design</a></li></ul>
       </div>
     </div>
     <div class="footer-bottom">
@@ -116,7 +115,8 @@
   ];
   const list = document.getElementById('requests'), count = document.getElementById('boardCount');
   let skill = 'all';
-  const claimed = new Set();
+  const A = window.symbioAuth;
+  const claimed = new Set(A.store.get('claimed', []));
   function render() {
     const items = REQS.filter(r => skill === 'all' || r.skills.includes(skill));
     list.innerHTML = items.map(r => {
@@ -140,8 +140,11 @@
   list.addEventListener('click', e => {
     const b = e.target.closest('.btn-claim'); if (!b) return;
     const id = Number(b.dataset.id), r = REQS[id];
+    if (!A.user()) { location.href = A.requireUrl('makers.html'); return; }
     if (claimed.has(id)) { claimed.delete(id); symbioToast('Released ' + r.name + '’s request'); }
     else { claimed.add(id); symbioToast('You claimed ' + r.name + '’s request. You can now message them.'); }
+    A.store.set('claimed', [...claimed]);
+    A.store.set('claimedInfo', [...claimed].map(i => ({ title: REQS[i].title, name: REQS[i].name, img: REQS[i].img })));
     render();
     const again = list.querySelector(`.btn-claim[data-id="${id}"]`); if (again) again.focus();
   });

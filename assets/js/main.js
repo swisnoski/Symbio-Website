@@ -139,3 +139,31 @@
     rev.forEach(r => io.observe(r));
   } else rev.forEach(r => r.classList.add('in'));
 })();
+
+/* ---------- Demo sign-in (stored in this browser only) ---------- */
+(function () {
+  const KEY = 'symbio-user';
+  const store = {
+    get(k, d) { try { const v = JSON.parse(localStorage.getItem('symbio-' + k)); return v === null ? d : v; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('symbio-' + k, JSON.stringify(v)); } catch (e) {} }
+  };
+  const auth = window.symbioAuth = {
+    store,
+    user() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } },
+    signIn(name, pass) {
+      if (name.trim().toLowerCase() !== 'demo' || pass !== 'demo') return false;
+      localStorage.setItem(KEY, JSON.stringify({ name: 'Trevor', role: 'Student maker, Olin College', img: 'assets/img/trevor.png' }));
+      return true;
+    },
+    signOut() { localStorage.removeItem(KEY); },
+    requireUrl(next) { return 'signin.html?next=' + encodeURIComponent(next || location.pathname.split('/').pop() || 'index.html'); }
+  };
+  const u = auth.user();
+  document.querySelectorAll('[data-account-link]').forEach(a => {
+    if (u) { a.href = 'account.html'; a.innerHTML = `<img src="${u.img}" alt=""> My account`; if (/account\.html$/.test(location.pathname)) a.setAttribute('aria-current', 'page'); }
+    else a.href = auth.requireUrl();
+  });
+  document.querySelectorAll('[data-signed-in]').forEach(el => { el.hidden = !u; });
+  document.querySelectorAll('[data-signed-out]').forEach(el => { el.hidden = !!u; });
+  document.querySelectorAll('[data-signin-link]').forEach(a => { a.href = auth.requireUrl(); });
+})();
