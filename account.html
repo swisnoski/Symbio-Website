@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rubik:wght@500;600;700&family=Rubik+Mono+One&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261207">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261208">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%2317154a'/%3E%3Ccircle cx='14' cy='18' r='8' fill='%239edcff'/%3E%3Ccircle cx='22' cy='18' r='8' fill='%23ff9c98'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -47,7 +47,7 @@
 
 <main id="main">
 
-  <section class="page-hero bg-cream" data-signed-in hidden>
+  <section class="page-hero bg-cream dash-hero" data-signed-in hidden>
     <div class="wrap acct-head">
       <img id="meImg" src="assets/img/trevor.png" alt="">
       <div><span class="tag" id="meTag"></span><h1 id="meName" style="margin-top:.35rem">Dashboard</h1></div>
@@ -55,7 +55,7 @@
     </div>
   </section>
 
-  <section style="padding-top:2.5rem">
+  <section style="padding-top:2rem">
     <div class="wrap">
       <div class="panel gate" data-signed-out hidden>
         <span class="fn-ico" style="background:var(--t-user)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg></span>
@@ -65,13 +65,7 @@
       </div>
       <div class="dash" data-signed-in hidden>
         <div class="dash-main" id="dashMain"></div>
-        <aside class="dash-side">
-          <div class="card">
-            <h2 class="dash-h">Messages</h2>
-            <ul class="acct-list" id="convs"></ul>
-            <a class="btn btn-ghost" href="messages.html" style="margin-top:1rem">Open messages</a>
-          </div>
-        </aside>
+        <aside class="dash-side" id="dashSide" aria-label="Messages and activity"></aside>
       </div>
     </div>
   </section>
@@ -108,136 +102,11 @@
   </div>
 </footer>
 
-<script src="assets/js/data.js?v=20261207"></script>
-<script src="assets/js/main.js?v=20261207"></script>
-<script src="assets/js/app.js?v=20261207"></script>
-<script>
-(function () {
-  const S = window.Symbio, me = S.user(); if (!me) return;
-  const P = S.PERSON, esc = S.esc, $ = id => document.getElementById(id);
-  $('meImg').src = me.img; $('meName').textContent = me.name; $('meTag').textContent = me.label; $('meTag').className = 'tag ' + me.tag;
-  document.title = me.name + '’s dashboard | Symbio';
-  $('signOut').addEventListener('click', () => { S.signOut(); location.href = 'index.html'; });
-  if (new URLSearchParams(location.search).has('reset')) { S.reset(); history.replaceState(null, '', 'account.html'); symbioToast('Demo data reset'); }
-
-  const card = (title, body, extra = '') => `<div class="card dash-card"><h2 class="dash-h" tabindex="-1">${title}</h2>${body}${extra}</div>`;
-  const item = (img, title, sub, actions = '', fit = 'contain') => `<li class="proj"><img src="${img}" alt="" style="object-fit:${fit}"><div><strong>${title}</strong><span>${sub}</span>${actions}</div></li>`;
-  const V1 = 'assets/img/ring-v1-red.png', V2 = 'assets/img/ring-v2-yellow.png', CARD = 'assets/img/designs/jar-opener.jpg';
-  const fbText = f => f ? `Helped: ${esc(f.helped || '—')} · Fit: ${esc(f.fit || '—')} · Comfort: ${esc(f.comfort || '—')}${f.change ? ` · “${esc(f.change)}”` : ''}` : '';
-  const ringStatus = r => ({ 2: 'Version 1 with Gracie', 3: r.note ? 'Leo asked for changes: ' + esc(r.note) : 'Feedback received · version 2 in progress', 4: 'Version 2 in review', 5: 'Approved' })[r.stage];
-
-  function convs() {
-    $('convs').innerHTML = S.convsFor(me.id).map(([k, c]) => {
-      const others = c.members.filter(m => m !== me.id);
-      return `<li><img src="${P[others[0]].img}" alt="" style="object-position:top"><div><a href="messages.html?c=${k}"><strong>${esc(c.title)}</strong></a><span>With ${others.map(m => P[m].name).join(', ')}</span></div></li>`;
-    }).join('');
-  }
-
-  function userView(st) {
-    const r = st.ring, steps = ['Request sent', 'Matched with Trevor', 'Version 1 mailed to you', 'Your feedback', 'Version 2 and quality review', 'Yours to keep'];
-    const at = { 2: 3, 3: 4, 4: 4, 5: 6 }[r.stage];
-    const track = '<ol class="track">' + steps.map((s, i) => `<li class="${i < at ? 'done' : ''}"${i === at ? ' aria-current="step"' : ''}><span class="t-dot">${i < at ? ICONS.check : i + 1}</span>${s}</li>`).join('') + '</ol>';
-    let action = '';
-    if (r.stage === 2) action = `<form class="fb" id="fbForm">
-        <h3>Version 1 arrived. How did it work?</h3>
-        ${[['helped', 'Did it help?', ['Yes', 'A little', 'No']], ['fit', 'How was the fit?', ['Too small', 'Just right', 'Too big']], ['comfort', 'Was it comfortable?', ['Comfortable', 'A bit uncomfortable', 'Painful']]].map(([n, q, opts]) =>
-          `<fieldset class="field"><legend class="label">${q}</legend><div class="choice-row">${opts.map(o => `<label class="choice"><input type="radio" name="${n}" value="${o}"><span class="c-box"><b>${o}</b></span></label>`).join('')}</div></fieldset>`).join('')}
-        <div class="field"><label for="fbChange">What should change? <span class="hint">Optional</span></label>
-          <div class="textarea-wrap"><textarea class="textarea" id="fbChange" style="min-height:100px"></textarea><button class="dictate" type="button" id="fbMic" aria-pressed="false">Speak instead</button></div></div>
-        <button class="btn btn-lg" type="submit">Send feedback and mail it back</button>
-      </form>`;
-    else if (r.stage === 3) action = `<p class="dash-status">Trevor is making version 2.</p><p class="dash-sub">${fbText(r.feedback)}</p>`;
-    else if (r.stage === 4) action = `<p class="dash-status">Version 2 is in quality review.</p>`;
-    else action = `<div class="done-row"><img src="${V2}" alt=""><p class="dash-status">Approved. Version 2 is on its way to you.</p></div>`;
-    return card('My request: hair-tie ring', track + action, '<a class="btn btn-ghost" href="request.html" style="margin-top:1.25rem">Request another tool</a>');
-  }
-
-  function makerView(st) {
-    const r = st.ring, c = st.card;
-    let ringAct = '';
-    if (r.stage === 3) ringAct = `${r.feedback ? `<span class="dash-sub">Gracie’s feedback: ${fbText(r.feedback)}</span>` : ''}<button class="btn btn-sm" type="button" data-act="sendRing">Send version 2 for review</button>`;
-    let cardAct = c.status === 'changes' ? '<button class="btn btn-sm" type="button" data-act="resubmitCard">Resubmit for review</button>' : '';
-    const cardStatus = { review: 'In review', changes: 'Leo asked for changes: ' + esc(c.note || 'see messages'), approved: 'Approved' }[c.status];
-    const mine = st.claimed.filter(x => x.by === me.id);
-    const projects = '<ul class="acct-list">' +
-      item(r.stage >= 4 ? V2 : V1, 'Gracie’s hair-tie ring', ringStatus(r), ringAct) +
-      item(CARD, 'Margaret’s jar opener', cardStatus, cardAct, 'cover') +
-      mine.map(x => item(x.img, esc(x.title), esc(x.name) + ' · Claimed', '', 'cover')).join('') + '</ul>';
-    return card('My projects', projects, '<a class="btn btn-ghost" href="makers.html" style="margin-top:1rem">Find more requests</a>');
-  }
-
-  function designerView(st) {
-    const r = st.ring;
-    const mine = DESIGNS.filter(d => d.by === 'river').map(d => item(d.img || d.photo, `<a href="design.html?id=${d.id}">${esc(d.title)}</a>`,
-      d.id === 'hair-tie-ring' ? 'Adapted by Trevor for Gracie' : 'Posted', '', d.img ? 'contain' : 'cover')).join('');
-    const posted = st.designs.filter(d => d.by === me.id).map(d => item(V1, esc(d.name), 'Posted ' + esc(d.date))).join('');
-    const back = r.stage >= 4 ? '<ul class="acct-list">' + item(V2, 'Hair-tie ring, version 2', 'From Trevor') + '</ul>'
-      : '<p class="dash-sub">No changes yet.</p>';
-    return card('My designs', '<ul class="acct-list">' + posted + mine + '</ul>', '<a class="btn" href="share.html" style="margin-top:1rem">Share a design</a>') + card('Changes shared back', back);
-  }
-
-  function reviewerView(st) {
-    const r = st.ring, c = st.card, q = [], done = [];
-    const actions = k => `<div class="field" style="margin:.6rem 0 .5rem"><label class="sr-only" for="note-${k}">Note for the maker</label><input class="input" id="note-${k}" placeholder="Note for the maker (optional)"></div>
-      <div class="btn-row"><button class="btn btn-sm" type="button" data-act="approve" data-k="${k}">Approve</button><button class="btn btn-sm btn-ghost" type="button" data-act="changes" data-k="${k}">Request changes</button></div>`;
-    if (r.stage === 4) q.push(item(V2, 'Gracie’s hair-tie ring · version 2', 'Built by Trevor', actions('ring')));
-    if (r.stage === 5) done.push(item(V2, 'Gracie’s hair-tie ring · version 2', 'Approved'));
-    if (c.status === 'review') q.push(item(CARD, 'Margaret’s jar opener · version 2', 'Built by Trevor', actions('card'), 'cover'));
-    else done.push(item(CARD, 'Margaret’s jar opener', c.status === 'approved' ? 'Approved' : 'Changes requested', '', 'cover'));
-    const mine = st.claimed.filter(x => x.by === me.id).map(x => item(x.img, esc(x.title), esc(x.name) + ' · Claimed for your makerspace', '', 'cover')).join('');
-    return card('Review queue', q.length ? '<ul class="acct-list">' + q.join('') + '</ul>' : '<p class="dash-sub">Nothing waiting for review.</p>') +
-      (done.length ? card('Reviewed', '<ul class="acct-list">' + done.join('') + '</ul>') : '') +
-      card('Makerspace requests', mine ? '<ul class="acct-list">' + mine + '</ul>' : '<p class="dash-sub">No claimed requests yet.</p>', '<a class="btn btn-ghost" href="makers.html" style="margin-top:1rem">See open requests</a>');
-  }
-
-  function render() {
-    const st = S.state();
-    let html = { user: userView, maker: makerView, designer: designerView, reviewer: reviewerView }[me.role](st);
-    const shared = st.designs.filter(d => d.by === me.id);
-    if (me.role !== 'designer' && shared.length) html += card('Designs you’ve shared', '<ul class="acct-list">' + shared.map(d => item(V1, esc(d.name), 'Posted ' + esc(d.date))).join('') + '</ul>');
-    $('dashMain').innerHTML = html;
-    convs();
-    const fb = $('fbForm');
-    if (fb) {
-      symbioDictate($('fbMic'), $('fbChange'), { continuous: true });
-      fb.addEventListener('submit', e => {
-        e.preventDefault();
-        const v = n => (fb.querySelector(`[name="${n}"]:checked`) || {}).value;
-        const f = { helped: v('helped'), fit: v('fit'), comfort: v('comfort'), change: $('fbChange').value.trim() };
-        st.ring.stage = 3; st.ring.feedback = f; st.ring.note = '';
-        S.post('ring', 'gracie', `My feedback on version 1. Helped: ${f.helped || 'not sure'}. Fit: ${f.fit || 'not sure'}. Comfort: ${f.comfort || 'not sure'}.${f.change ? ' ' + f.change : ''} Mailing it back now.`);
-        done('Feedback sent to Trevor');
-      });
-    }
-  }
-  function done(msg) { S.save(); render(); symbioToast(msg); $('dashMain').querySelector('.dash-h').focus(); }
-
-  $('dashMain').addEventListener('click', e => {
-    const b = e.target.closest('[data-act]'); if (!b) return;
-    const st = S.state(), a = b.dataset.act, k = b.dataset.k;
-    if (a === 'sendRing') {
-      st.ring.stage = 4;
-      S.post('ring', 'trevor', 'Version 2 is ready. Sending it for review.', ['assets/img/ring-v2-yellow.png', 'ring_v2.stl']);
-      S.post('review', 'trevor', 'Gracie’s hair-tie ring, version 2, is ready for review.', ['assets/img/ring-v2-yellow.png', 'ring_v2.stl']);
-      return done('Sent to Leo for review');
-    }
-    if (a === 'resubmitCard') { st.card.status = 'review'; S.post('review', 'trevor', 'Updated Margaret’s jar opener. Ready for another look.'); return done('Resubmitted for review'); }
-    const note = ($('note-' + k) || {}).value ? $('note-' + k).value.trim() : '';
-    const name = k === 'ring' ? 'Gracie’s hair-tie ring' : 'Margaret’s jar opener';
-    if (a === 'approve') {
-      if (k === 'ring') { st.ring.stage = 5; S.note('ring', 'Version 2 approved'); } else st.card.status = 'approved';
-      S.post('review', 'leo', `Approved ${name}.${note ? ' ' + note : ''}`);
-      return done('Approved');
-    }
-    if (a === 'changes') {
-      if (k === 'ring') { st.ring.stage = 3; st.ring.note = note || 'see messages'; S.note('ring', 'Changes requested on version 2'); }
-      else { st.card.status = 'changes'; st.card.note = note; }
-      S.post('review', 'leo', `Requested changes on ${name}.${note ? ' ' + note : ''}`);
-      return done('Changes requested');
-    }
-  });
-  render();
-})();
-</script>
+<script src="assets/js/data.js?v=20261208"></script>
+<script src="assets/js/main.js?v=20261208"></script>
+<script src="assets/js/app.js?v=20261208"></script>
+<script src="assets/js/dashboard.js?v=20261208"></script>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
+<script type="module" src="assets/js/viewer3d.js?v=20261208"></script>
 </body>
 </html>

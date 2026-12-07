@@ -114,6 +114,7 @@
     return `<article class="design-card" data-cat="${d.cat}">
       <div class="dc-media${d.photo ? ' is-photo' : ''}" style="background:var(${d.tint})">
         ${media}
+        <span class="badge-3d">3D model</span>
       </div>
       <div class="dc-body">
         <span class="dc-cat">${d.cat}</span>

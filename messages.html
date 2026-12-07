@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rubik:wght@500;600;700&family=Rubik+Mono+One&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261207">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261208">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%2317154a'/%3E%3Ccircle cx='14' cy='18' r='8' fill='%239edcff'/%3E%3Ccircle cx='22' cy='18' r='8' fill='%23ff9c98'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -114,9 +114,9 @@
   </div>
 </footer>
 
-<script src="assets/js/data.js?v=20261207"></script>
-<script src="assets/js/main.js?v=20261207"></script>
-<script src="assets/js/app.js?v=20261207"></script>
+<script src="assets/js/data.js?v=20261208"></script>
+<script src="assets/js/main.js?v=20261208"></script>
+<script src="assets/js/app.js?v=20261208"></script>
 <script>
 (function () {
   const S = window.Symbio, me = S.user(); if (!me) return;
@@ -138,7 +138,7 @@
     $('chatBody').innerHTML = c.msgs.map(m => {
       if (m.sys) return `<p class="system-note">${esc(m.sys)}</p>`;
       const mine = m.from === me.id, p = P[m.from];
-      const att = m.attach ? `<span class="attach"><img src="${m.attach[0]}" alt="">${esc(m.attach[1])}</span>` : '';
+      const att = m.attach ? (m.attach[2] ? `<button type="button" class="attach" ${S.model3d(m.attach[2], m.attach[1].replace('.stl', ''))} data-title="${esc(m.attach[1])}"><img src="${m.attach[0]}" alt="">${esc(m.attach[1])}<span class="att-3d">View 3D</span></button>` : `<span class="attach"><img src="${m.attach[0]}" alt="">${esc(m.attach[1])}</span>`) : '';
       return `<div class="msg${mine ? ' me' : ''}"><img src="${p.img}" alt=""><div class="bubble"><b>${mine ? 'You' : esc(p.name) + ' · ' + p.label.toLowerCase()}</b>${esc(m.text)}${att}</div></div>`;
     }).join('');
     $('chatBody').scrollTop = $('chatBody').scrollHeight;
@@ -156,5 +156,7 @@
   list(); thread();
 })();
 </script>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
+<script type="module" src="assets/js/viewer3d.js?v=20261208"></script>
 </body>
 </html>

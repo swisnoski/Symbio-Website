@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rubik:wght@500;600;700&family=Rubik+Mono+One&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261207">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261208">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%2317154a'/%3E%3Ccircle cx='14' cy='18' r='8' fill='%239edcff'/%3E%3Ccircle cx='22' cy='18' r='8' fill='%23ff9c98'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -99,19 +99,13 @@
   </div>
 </footer>
 
-<script src="assets/js/data.js?v=20261207"></script>
-<script src="assets/js/main.js?v=20261207"></script>
-<script src="assets/js/app.js?v=20261207"></script>
+<script src="assets/js/data.js?v=20261208"></script>
+<script src="assets/js/main.js?v=20261208"></script>
+<script src="assets/js/app.js?v=20261208"></script>
 <script>
 (function () {
   const S = window.Symbio;
-  const REQS = [
-    { img: 'assets/img/p-robert.jpg', name: 'Robert', title: 'Turning the key in my front-door lock', body: 'Pinching and twisting a small key is painful.', skills: ['3D printing'], base: 'Paddle key turner' },
-    { img: 'assets/img/p-claire.jpg', name: 'Claire', title: 'Eating out without my own utensils', body: 'I want something compact that grips any restaurant fork or spoon.', skills: ['3D printing', 'Sewing'], base: 'Adjustable utensil cuff' },
-    { img: 'assets/img/p-dev.jpg', name: 'Dev', title: 'Using my phone without mis-tapping', body: 'I hit the wrong buttons when texting and calling.', skills: ['3D printing'], base: 'Hands-free phone stand' },
-    { img: 'assets/img/p-joan.jpg', name: 'Joan', title: 'Pulling on compression socks', body: 'Limited reach and a weak grip make this hard every morning.', skills: ['Sewing'], base: 'New design' },
-    { img: 'assets/img/p-luis.jpg', name: 'Luis', title: 'Opening child-proof pill bottles', body: 'Every cap is a fight with one working hand.', skills: ['3D printing'], base: 'Multi-size cap opener' }
-  ];
+  const REQS = S.REQS;
   const list = document.getElementById('requests'), count = document.getElementById('boardCount');
   let skill = 'all';
   const isClaimed = i => S.state().claimed.some(c => c.i === i);
@@ -122,7 +116,7 @@
       return `<article class="request-card${on ? ' claimed' : ''}">
         <img class="rc-avatar" src="${r.img}" alt="">
         <div><h3>${r.title}</h3><div class="rc-who">${r.name}</div><p>${r.body}</p>
-          <div class="rc-tags">${r.skills.map(s => `<span class="tag tag-maker">${s}</span>`).join('')}<span class="tag tag-hacker">Starts from: ${r.base}</span></div></div>
+          <div class="rc-tags">${r.skills.map(s => `<span class="tag tag-maker">${s}</span>`).join('')}<span class="tag tag-hacker">Starts from: ${r.base ? DESIGNS.find(d => d.id === r.base).title : 'New design'}</span></div></div>
         <div class="rc-side"><button class="btn btn-sm btn-claim" type="button" data-id="${id}" aria-pressed="${on}">${on ? 'Claimed' : 'Claim request'}<span class="sr-only">: ${r.title}</span></button>
           ${on ? '<a class="btn btn-sm btn-ghost" href="account.html">Go to dashboard</a>' : ''}</div>
       </article>`;
@@ -142,7 +136,7 @@
     if (me.role !== 'maker' && me.role !== 'reviewer') { symbioToast('Only makers can claim requests.'); return; }
     const id = Number(b.dataset.id), r = REQS[id], st = S.state();
     if (isClaimed(id)) { st.claimed = st.claimed.filter(c => c.i !== id); symbioToast('Released ' + r.name + '’s request'); }
-    else { st.claimed.push({ i: id, by: me.id, title: r.title, name: r.name, img: r.img }); symbioToast('Claimed ' + r.name + '’s request'); }
+    else { st.claimed.push({ i: id, by: me.id, stage: 'claimed' }); S.log([me.id], me.name + ' claimed ' + r.name + '’s request'); symbioToast('Claimed ' + r.name + '’s request'); }
     S.save(); render();
     const again = list.querySelector(`.btn-claim[data-id="${id}"]`); if (again) again.focus();
   });
