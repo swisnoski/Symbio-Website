@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Share a design | Symbio</title>
+  <meta name="description" content="Post a design you made so student makers can adapt it.">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rubik:wght@500;600;700&family=Rubik+Mono+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%2317154a'/%3E%3Ccircle cx='14' cy='18' r='8' fill='%239edcff'/%3E%3Ccircle cx='22' cy='18' r='8' fill='%23ff9c98'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="utility">
+  <div class="wrap">
+    <p><b>Student prototype.</b> People, requests and sponsors shown on this site are examples.</p>
+    <div class="tools" role="group" aria-label="Accessibility options">
+      <button class="util-btn" type="button" data-a11y="text" aria-pressed="false"><b aria-hidden="true">A+</b> <span class="lbl">Larger text</span></button>
+      <button class="util-btn" type="button" data-a11y="contrast" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor"/></svg> High contrast</button>
+      <button class="util-btn" type="button" data-a11y="read" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg> Read aloud</button>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Symbio home">
+      <svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true"><defs><clipPath id="lm"><circle cx="14" cy="18" r="8"/></clipPath></defs><rect width="36" height="36" rx="10" fill="#17154a"/><circle cx="14" cy="18" r="8" fill="#9edcff"/><circle cx="22" cy="18" r="8" fill="#ff9c98"/><circle cx="22" cy="18" r="8" fill="#e3a8f2" clip-path="url(#lm)"/></svg>
+      <span class="logo-word">SYMBIO</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17154a" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="designs.html" aria-current="page">Designs</a>
+      <a href="makers.html">Open requests</a>
+      <a href="messages.html">Messages</a>
+      <a href="my-tool.html">My tool</a>
+      <a href="about.html">About</a>
+      <a class="btn btn-sm" href="request.html">Request a tool</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero bg-cream">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Share a design</span></nav>
+      <h1>Share your design</h1>
+      <p class="lead">Already solved an everyday problem? Post it once, and student makers can adapt it for people who need it. Your name stays on it.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:2.5rem">
+    <div class="wrap narrow">
+      <form class="panel" id="shareForm" novalidate>
+        <div class="field"><label for="dName">What is it called?</label><input class="input" id="dName" required placeholder="e.g. One-handed hair-tie ring"></div>
+        <div class="field"><label for="dProblem">What problem does it solve?</label>
+          <div class="textarea-wrap"><textarea class="textarea" id="dProblem" style="min-height:120px" aria-describedby="shareDict"></textarea><button class="dictate" type="button" id="dictShare" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg> Speak instead</button><span class="dictate-status" id="shareDict" aria-live="polite"></span></div></div>
+        <div class="field"><label for="dFiles">Photos or files <span class="hint">Optional. JPG, PNG, STL or PDF</span></label><input class="input" id="dFiles" type="file" multiple style="padding:.9rem"></div>
+        <div class="field"><label for="dBy">Your name</label><input class="input" id="dBy" autocomplete="name" style="max-width:420px"></div>
+        <div class="form-nav"><span></span><button class="btn btn-lg" type="submit">Post design</button></div>
+      </form>
+      <div class="panel" id="shareDone" hidden tabindex="-1">
+        <div class="success-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <h2>Thanks! Your design is posted.</h2>
+        <p class="lead">Makers can now find it and adapt it for people who request it.</p>
+        <div class="hero-actions" style="margin-top:1.5rem"><a class="btn btn-lg" href="designs.html">Browse designs</a></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="index.html" aria-label="Symbio home">
+          <svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true"><defs><clipPath id="lmf"><circle cx="14" cy="18" r="8"/></clipPath></defs><rect width="36" height="36" rx="10" fill="#2e2b7d"/><circle cx="14" cy="18" r="8" fill="#9edcff"/><circle cx="22" cy="18" r="8" fill="#ff9c98"/><circle cx="22" cy="18" r="8" fill="#e3a8f2" clip-path="url(#lmf)"/></svg>
+          <span class="logo-word">SYMBIO</span>
+        </a>
+        <p style="margin-top:1rem;max-width:340px">Connecting people with limited hand mobility, disability hackers, and student makers.</p>
+      </div>
+      <div>
+        <h4>Need a tool</h4>
+        <ul><li><a href="request.html">Request a tool</a></li><li><a href="my-tool.html">My tool</a></li></ul>
+      </div>
+      <div>
+        <h4>Build</h4>
+        <ul><li><a href="makers.html">Open requests</a></li><li><a href="messages.html">Messages</a></li></ul>
+      </div>
+      <div>
+        <h4>Designs</h4>
+        <ul><li><a href="designs.html">Browse designs</a></li><li><a href="share.html">Share a design</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Symbio. A student project at Olin College of Engineering. <a href="about.html">About</a> · <a href="credits.html">Photo credits</a></span>
+      <span>Built toward WCAG 2.1 AA</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(function () {
+  const form = document.getElementById('shareForm');
+  symbioDictate(document.getElementById('dictShare'), document.getElementById('dProblem'), { status: document.getElementById('shareDict'), continuous: true });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const n = document.getElementById('dName');
+    if (!n.value.trim()) { n.focus(); symbioToast('Add a name for your design first.'); return; }
+    form.hidden = true;
+    const d = document.getElementById('shareDone'); d.hidden = false; d.focus();
+  });
+})();
+</script>
+</body>
+</html>

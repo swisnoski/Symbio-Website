@@ -707,3 +707,29 @@ select.select {
   .story-people.three .person-card { display: grid; grid-template-columns: 110px 1fr; align-items: stretch; }
   .story-people.three .pc-img { height: auto; min-height: 120px; }
 }
+
+/* ---------- Core-function layout ---------- */
+.wrap.narrow { max-width: 880px; }
+.functions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.fn-group { background: var(--g); border-radius: var(--radius-l); padding: 1.25rem; display: grid; gap: 1rem; align-content: start; }
+.fn-label { font-size: 1.2rem; display: flex; align-items: center; gap: .55rem; margin: .25rem .25rem 0; }
+.fn-label .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.fn { background: #fff; border-radius: 18px; padding: 1.35rem; display: flex; flex-direction: column; align-items: flex-start; gap: .55rem; }
+.fn-ico { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; color: var(--navy); }
+.fn-ico svg { width: 24px; height: 24px; }
+.fn h3 { font-size: 1.2rem; margin: .35rem 0 0; }
+.fn p { color: var(--muted); margin: 0 0 .5rem; flex: 1; }
+@media (max-width: 960px) { .functions { grid-template-columns: 1fr; } }
+.system-diagram.solo { max-width: 860px; margin: 0 auto; }
+.donors { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: .85rem; }
+.donor { background: #fff; border: 1px solid var(--line); border-radius: 16px; min-height: 112px; padding: 1rem .6rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; text-align: center; font-weight: 700; font-size: .92rem; line-height: 1.25; color: var(--ink); }
+.donor .sp-mark { width: 40px; height: 40px; }
+.donor .sp-mark svg { width: 21px; height: 21px; }
+@media (max-width: 960px) { .donors { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 520px) { .donors { grid-template-columns: repeat(2, 1fr); } }
+.msg-layout { display: grid; grid-template-columns: 1fr 380px; gap: 1.5rem; align-items: start; }
+.chat.chat-page { position: static; }
+.chat.chat-page .chat-body { max-height: 520px; min-height: 360px; }
+.chat-input button.mic { background: var(--cream); color: var(--navy); border: 1.5px solid var(--line-strong); }
+.chat-input button.mic[aria-pressed="true"] { background: var(--c-maker); }
+@media (max-width: 860px) { .msg-layout { grid-template-columns: 1fr; } }

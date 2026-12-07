@@ -36,9 +36,9 @@
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17154a" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <nav class="nav" id="site-nav" aria-label="Main">
-      <a href="index.html#how">How it works</a>
       <a href="designs.html" aria-current="page">Designs</a>
-      <a href="makers.html">For makers</a>
+      <a href="makers.html">Open requests</a>
+      <a href="messages.html">Messages</a>
       <a href="my-tool.html">My tool</a>
       <a href="about.html">About</a>
       <a class="btn btn-sm" href="request.html">Request a tool</a>
@@ -62,7 +62,6 @@
             <button class="thumb cover" type="button" aria-pressed="false" data-src="assets/img/ring-in-use.png" data-alt="A hand wearing the ring with a hair elastic stretched around the fingers" data-bg="--t-user"><img src="assets/img/ring-in-use.png" alt="Ring in use"></button>
           </div>
         </div>
-
         <div class="detail-info">
           <span class="dc-cat" id="cat">Personal care</span>
           <h1 id="title">One-handed hair-tie ring</h1>
@@ -78,63 +77,13 @@
               </div>
             </fieldset>
             <button class="btn btn-lg" type="submit" style="width:100%;margin-top:1.25rem">Request this tool</button>
-            <p style="margin:.9rem 0 0;font-size:.9rem;color:var(--muted)">A student maker adjusts it to you, and you try a prototype at home first.</p>
+            <p style="margin:.9rem 0 0;font-size:.9rem;color:var(--muted)">A student maker adapts it to you, and you try a prototype at home first.</p>
           </form>
-          <div class="people-row" id="people">
-            <div class="pr"><img id="designerImg" src="assets/img/river.png" alt=""><div><strong id="designerName">River</strong><span>Original designer</span></div><span class="tag tag-hacker">Designer</span></div>
-            <div class="pr" id="makerRow"><img src="assets/img/trevor.png" alt=""><div><strong>Trevor</strong><span>Student maker, Olin College</span></div><span class="tag tag-maker">Maker</span></div>
+          <div class="people-row">
+            <div class="pr"><img id="designerImg" src="assets/img/river.png" alt=""><div><strong id="designerName">River</strong><span>Original designer</span></div><span class="tag tag-hacker">Hacker</span></div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section style="padding-top:0">
-    <div class="wrap">
-      <div class="tabs-row" role="tablist" aria-label="Design details">
-        <button class="tab-btn" role="tab" id="t1" aria-controls="p1" aria-selected="true">Overview</button>
-        <button class="tab-btn" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Versions</button>
-        <button class="tab-btn" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Build files</button>
-      </div>
-      <div class="tab-panel" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">
-        <div id="overviewText" style="max-width:720px">
-          <h2 style="font-size:1.5rem">How it works</h2>
-          <p>Slip the ring onto a finger and stretch a hair tie over the flared lip. The lip holds the tie open, so your hand is free to gather your hair. Pull the hair through, then roll the tie off the lip to tighten it.</p>
-        </div>
-      </div>
-      <div class="tab-panel" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden>
-        <p class="lead" style="margin-bottom:1.5rem;max-width:720px">When a maker adjusts a design for someone, the changes are shared back here so the next person starts further ahead.</p>
-        <div class="iter" id="iterCards">
-          <div class="iter-card"><div class="ic-img" style="background:var(--t-maker)"><img src="assets/img/ring-v1-red.png" alt=""></div>
-            <div class="ic-body"><span class="tag tag-maker">Version 1 · Trevor</span><h3 style="margin:.6rem 0 0;font-size:1.05rem">First prototype for Gracie</h3><p style="margin:.4rem 0 0">Sent to Gracie to try. She shared feedback and sent it back.</p></div></div>
-          <div class="iter-card"><div class="ic-img" style="background:var(--t-review)"><img src="assets/img/ring-v2-yellow.png" alt=""></div>
-            <div class="ic-body"><span class="tag tag-review">Version 2 · Current</span><h3 style="margin:.6rem 0 0;font-size:1.05rem">Updated from Gracie's feedback</h3><p style="margin:.4rem 0 0">Checked by a reviewer for quality before delivery.</p></div></div>
-        </div>
-      </div>
-      <div class="tab-panel" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden>
-        <div class="two-col">
-          <div>
-            <h2 style="font-size:1.5rem">Files for makers</h2>
-            <p class="lead" style="margin-bottom:1.5rem">Makers get the design files after claiming a request.</p>
-            <ul class="file-list">
-              <li><span class="file-ico">STL</span><div><b id="f1">hair_tie_ring.stl</b><span>Ready to print</span></div><a class="btn btn-sm btn-ghost" href="makers.html#board">Makers only</a></li>
-              <li><span class="file-ico" style="background:var(--t-hacker)">CAD</span><div><b id="f2">hair_tie_ring_source</b><span>Editable source file</span></div><a class="btn btn-sm btn-ghost" href="makers.html#board">Makers only</a></li>
-            </ul>
-          </div>
-          <div class="card" style="background:var(--t-user);border:0">
-            <h3>Not a maker?</h3>
-            <p style="margin-bottom:1.25rem">You don't need these files. Request the tool and a student maker handles the rest.</p>
-            <a class="btn" href="request.html?design=hair-tie-ring" id="notMakerBtn">Request this tool</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="bg-cream">
-    <div class="wrap">
-      <div class="section-head"><div><h2>Similar designs</h2></div><a class="btn btn-ghost" href="designs.html">All designs</a></div>
-      <div class="design-grid" id="related"></div>
     </div>
   </section>
 
@@ -148,23 +97,23 @@
           <svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true"><defs><clipPath id="lmf"><circle cx="14" cy="18" r="8"/></clipPath></defs><rect width="36" height="36" rx="10" fill="#2e2b7d"/><circle cx="14" cy="18" r="8" fill="#9edcff"/><circle cx="22" cy="18" r="8" fill="#ff9c98"/><circle cx="22" cy="18" r="8" fill="#e3a8f2" clip-path="url(#lmf)"/></svg>
           <span class="logo-word">SYMBIO</span>
         </a>
-        <p style="margin-top:1rem;max-width:340px">A community platform connecting people with limited hand mobility, disability hackers, and student makers.</p>
+        <p style="margin-top:1rem;max-width:340px">Connecting people with limited hand mobility, disability hackers, and student makers.</p>
       </div>
       <div>
-        <h4>Get a tool</h4>
-        <ul><li><a href="request.html">Request a tool</a></li><li><a href="designs.html">Browse designs</a></li><li><a href="my-tool.html">My tool</a></li></ul>
+        <h4>Need a tool</h4>
+        <ul><li><a href="request.html">Request a tool</a></li><li><a href="my-tool.html">My tool</a></li></ul>
       </div>
       <div>
-        <h4>Contribute</h4>
-        <ul><li><a href="makers.html#board">Open requests</a></li><li><a href="makers.html#share">Share a design</a></li><li><a href="about.html#sponsors">Sponsor Symbio</a></li></ul>
+        <h4>Build</h4>
+        <ul><li><a href="makers.html">Open requests</a></li><li><a href="messages.html">Messages</a></li></ul>
       </div>
       <div>
-        <h4>Symbio</h4>
-        <ul><li><a href="about.html">About</a></li><li><a href="about.html#requirements">Design requirements</a></li><li><a href="credits.html">Photo credits</a></li></ul>
+        <h4>Designs</h4>
+        <ul><li><a href="designs.html">Browse designs</a></li><li><a href="share.html">Share a design</a></li></ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; 2026 Symbio. A student project for Technology, Accessibility &amp; Design at Olin College of Engineering.</span>
+      <span>&copy; 2026 Symbio. A student project at Olin College of Engineering. <a href="about.html">About</a> · <a href="credits.html">Photo credits</a></span>
       <span>Built toward WCAG 2.1 AA</span>
     </div>
   </div>
@@ -181,36 +130,20 @@
     const p = PEOPLE[d.by];
     document.title = d.title + ' | Symbio';
     $('crumbTitle').textContent = d.title; $('cat').textContent = d.cat; $('title').textContent = d.title; $('desc').textContent = d.desc;
-    $('designField').value = d.id; $('notMakerBtn').href = 'request.html?design=' + d.id;
+    $('designField').value = d.id;
     $('designerImg').src = p.img; $('designerName').textContent = p.name;
-    $('makerRow').remove();
     $('galleryMain').style.background = 'var(--cream)';
     const mi = $('mainImg'); mi.src = d.photo; mi.alt = d.title;
     mi.style.cssText = 'width:100%;height:100%;max-height:none;object-fit:cover;filter:none';
     $('thumbs').remove();
-    $('overviewText').innerHTML = `<h2 style="font-size:1.5rem">About this design</h2><p>${d.desc}</p><p>A student maker can adjust things like size, grip and which hand it's set up for.</p>`;
-    $('iterCards').innerHTML = `<div class="card"><span class="tag tag-hacker">Version 1 · ${p.name}</span><h3 style="margin:.6rem 0 .3rem;font-size:1.05rem">Original design</h3><p>Posted to Symbio by the designer. Changes from future builds will appear here.</p></div>`;
-    const slug = d.id.replace(/-/g, '_'); $('f1').textContent = slug + '.stl'; $('f2').textContent = slug + '_source';
+    return;
   }
-  $('related').innerHTML = DESIGNS.filter(x => x.id !== d.id).sort((a, b) => (b.cat === d.cat) - (a.cat === d.cat)).slice(0, 3).map(renderDesignCard).join('');
   const th = $('thumbs');
-  if (th) th.addEventListener('click', e => {
+  th.addEventListener('click', e => {
     const t = e.target.closest('.thumb'); if (!t) return;
     th.querySelectorAll('.thumb').forEach(x => x.setAttribute('aria-pressed', x === t ? 'true' : 'false'));
     const img = $('mainImg'); img.src = t.dataset.src; img.alt = t.dataset.alt;
     $('galleryMain').style.background = 'var(' + t.dataset.bg + ')';
-  });
-  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
-  function select(tab) {
-    tabs.forEach(t => { const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')).hidden = !on; });
-    tab.focus();
-  }
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => select(t));
-    t.addEventListener('keydown', e => {
-      if (e.key === 'ArrowRight') select(tabs[(i + 1) % tabs.length]);
-      if (e.key === 'ArrowLeft') select(tabs[(i - 1 + tabs.length) % tabs.length]);
-    });
   });
 })();
 </script>
