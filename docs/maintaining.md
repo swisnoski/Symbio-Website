@@ -23,7 +23,7 @@ The catalog, the design page and the 3D viewer all pick it up automatically.
 
 ## Changing the demo data
 
-Seed data for requests, conversations, reviews and build stages lives in `SEED()` in `assets/js/app.js`. If you change the shape of that data, rename the storage key (`symbio-state-v3` → `-v4`) so that old saved states are ignored.
+Seed data for requests, conversations, reviews and build stages lives in `SEED()` in `assets/js/app.js`. If you change the shape of that data, rename the storage key (`symbio-state-v4` → `-v5`) so that old saved states are ignored.
 
 ## Testing checklist
 

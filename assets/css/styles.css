@@ -894,3 +894,8 @@ button.attach { border: 0; cursor: pointer; font: inherit; text-align: left; wid
 .about-hero > .lead { grid-area: lead; }
 .about-hero > .about-logo { grid-area: logo; width: clamp(96px, 12vw, 144px); height: auto; border-radius: 28%; box-shadow: 0 12px 32px rgba(23, 21, 74, .18); }
 @media (max-width: 640px) { .about-hero { grid-template-columns: 1fr; grid-template-areas: "crumbs" "logo" "h1" "lead"; } .about-hero > .about-logo { width: 88px; margin: 1rem 0 1.25rem; } }
+
+/* Photo attachments in messages */
+.msg .att-photo { flex-direction: column; align-items: flex-start; text-decoration: none; max-width: 260px; }
+.msg .att-photo img { width: 100%; height: auto; max-height: 220px; object-fit: cover; border-radius: 8px; }
+.msg .att-photo:hover span, .msg .att-photo:focus-visible span { text-decoration: underline; }

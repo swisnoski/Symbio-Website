@@ -27,12 +27,19 @@ Sign in at [signin.html](signin.html). Every account uses the password **`demo`*
 
 | Username | Signs in as | Dashboard shows |
 | --- | --- | --- |
-| `user` | Gracie | Their request, a build tracker and prototype feedback |
-| `maker` | Trevor | Active projects, recommended requests and skills |
-| `designer` | River | Their designs, adaptations and shared-back versions |
+| `user` | Becky | Her clamp request, a build tracker and in-person feedback |
+| `maker` | Camille | Active projects (Becky's clamp, Gracie's ring, a jar opener), recommended requests and skills |
+| `designer` | Becky | Her clamp design, Camille's adaptation and the version shared back |
 | `reviewer` | Leo | A review queue with an inline 3D viewer and checklist |
 
-All four accounts share one demo state, so a step one role takes shows up for the others. For example, Trevor can send a prototype that Gracie then rates and Leo then reviews. To start over, open `account.html?reset`.
+All four accounts share one demo state, so a step one role takes shows up for the others. For example, Camille delivers the clamp, Becky rates it after testing it in person, and Leo gives it a safety review. To start over, open `account.html?reset`.
+
+## The example projects
+
+The demo follows two projects:
+
+- **Becky's long-reach clamp** is the process prototype the team actually ran. Becky sent a photo of a clamp she'd seen at a conference, and Camille met with her over Zoom. Her requirements were 24-inch handles for reach, stiff enough that the clamp closes fully. Camille swapped the Bessey ratcheting clamp for an Irwin spring clamp, because its plastic handles are easier to extend, and used PVC pipe for the handles, because it's light and cheap and flexes without bending out of shape, where 3D-printed handles could snap along their layers. The build took a weekend, and Camille shared photos with Becky, who replied "Omg this is amazing! Thank you!!" From there the demo continues with the next steps the team planned: an in-person test, then a safety review for a device used on the body.
+- **Gracie's hair-tie ring**, from the pitch deck, is adapted by Camille from River's one-handed ring design.
 
 ## Accessibility
 

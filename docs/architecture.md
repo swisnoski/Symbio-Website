@@ -26,7 +26,7 @@ The header and footer are repeated in each file. **If you change one, change it 
 
 Page-specific logic, such as the request steps, the join form and messaging, is in an inline `<script>` at the bottom of that page.
 
-CSS and JS links carry a version query, for example `styles.css?v=20261209`. Bump it in every page when those files change so that returning visitors don't get stale copies.
+CSS and JS links carry a version query, for example `styles.css?v=20261210`. Bump it in every page when those files change so that returning visitors don't get stale copies.
 
 ## Demo state
 
@@ -47,7 +47,7 @@ CSS and JS links carry a version query, for example `styles.css?v=20261209`. Bum
 | Key | Holds |
 | --- | --- |
 | `symbio-user` | The signed-in account (`user`, `maker`, `designer` or `reviewer`). |
-| `symbio-state-v3` | The shared demo state. Change the version suffix if you change the state's shape. |
+| `symbio-state-v4` | The shared demo state. Change the version suffix if you change the state's shape. |
 | `symbio-scale`, `symbio-hc` | The text size and high-contrast settings. |
 
 `account.html?reset` clears the demo state and loads the seed data again.

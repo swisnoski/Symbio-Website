@@ -23,6 +23,7 @@ function roundRect(w, h, r) {
 const extrude = (shape, depth, bevel = 1) => new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 3, curveSegments: 24 });
 const annulus = (rOut, rIn, h, seg = 64) => new THREE.LatheGeometry([new THREE.Vector2(rIn, 0), new THREE.Vector2(rOut, 0), new THREE.Vector2(rOut, h), new THREE.Vector2(rIn, h), new THREE.Vector2(rIn, 0)], seg);
 const mesh = (g, m) => new THREE.Mesh(g, m);
+const unit = d => d.unit != null ? d.unit : d.label.includes('°') ? '' : ' mm';
 
 /* ---------- Models (units: millimetres) ---------- */
 export const MODELS = {
@@ -167,6 +168,31 @@ export const MODELS = {
       return g;
     }
   },
+  'long-reach-clamp': {
+    color: '#2f55d4',
+    params: { length: { label: 'Handle length', unit: ' in', min: 16, max: 30, value: 24 }, open: { label: 'Jaw opening', min: 10, max: 60, value: 30 } },
+    build(p, c) {
+      const g = new THREE.Group(), L = p.length * 25.4, gap = p.open / 2;
+      const PVC = mat(0xf4f4f0, { roughness: 0.45 }), TAPE = mat(0x1d1f24, { roughness: 0.85 });
+      [-1, 1].forEach(k => {
+        // PVC handle, angled slightly so the far ends sit wider apart
+        const y0 = k * (gap + 22), y1 = k * (gap + 40), len = Math.hypot(L, y1 - y0), ang = Math.atan2(y1 - y0, L);
+        const arm = new THREE.Group(); arm.position.set(0, y0, 0); arm.rotation.z = ang; g.add(arm);
+        const pipe = mesh(new THREE.CylinderGeometry(13, 13, len, 28), PVC); pipe.rotation.z = Math.PI / 2; pipe.position.x = len / 2; arm.add(pipe);
+        [[len - 70, 140], [25, 70]].forEach(([x, w]) => { const t = mesh(new THREE.CylinderGeometry(14.2, 14.2, w, 28), TAPE); t.rotation.z = Math.PI / 2; t.position.x = x; arm.add(t); });
+        // clamp handle stub (plastic) running into the pipe
+        const stub = mesh(extrude(roundRect(80, 20, 6), 14, 2), mat(c)); stub.position.set(-25, y0, -7); g.add(stub);
+        // jaw: arm forward, then a C-shaped tip
+        const jaw = mesh(extrude(roundRect(70, 14, 5), 16, 2), mat(c)); jaw.position.set(-95, k * (gap + 22), -8); g.add(jaw);
+        const tip = mesh(extrude(roundRect(14, 30, 5), 16, 2), mat(c)); tip.position.set(-128, k * (gap + 9), -8); g.add(tip);
+        const pad = mesh(new THREE.CylinderGeometry(10, 10, 8, 24), TAPE); pad.position.set(-128, k * (gap - 2), 0); g.add(pad);
+        const bolt = mesh(new THREE.CylinderGeometry(4, 4, 34, 16), METAL()); bolt.rotation.x = Math.PI / 2; bolt.position.set(10, y0, 0); g.add(bolt);
+      });
+      const pivot = mesh(new THREE.CylinderGeometry(9, 9, 30, 24), DARK()); pivot.rotation.x = Math.PI / 2; pivot.position.set(-60, 0, 0); g.add(pivot);
+      const spring = mesh(new THREE.TorusGeometry(gap + 14, 2, 8, 32, Math.PI), METAL()); spring.rotation.z = -Math.PI / 2; spring.position.set(-40, 0, 0); g.add(spring);
+      return g;
+    }
+  },
   'claw-clip': {
     color: '#f5a524',
     params: { length: { label: 'Reach length', min: 400, max: 900, value: 650 } },
@@ -247,12 +273,12 @@ function mount(el) {
   if (mode) {
     const ui = document.createElement('div'); ui.className = 'mv-ui';
     const sliders = mode === 'full' ? Object.entries(m.params).map(([k, d]) =>
-      `<label class="mv-slider"><span>${d.label} <b data-out="${k}">${p[k]}${d.label.includes('°') ? '' : ' mm'}</b></span><input type="range" min="${d.min}" max="${d.max}" value="${p[k]}" data-p="${k}"></label>`).join('') : '';
+      `<label class="mv-slider"><span>${d.label} <b data-out="${k}">${p[k]}${unit(d)}</b></span><input type="range" min="${d.min}" max="${d.max}" value="${p[k]}" data-p="${k}"></label>`).join('') : '';
     ui.innerHTML = sliders + `<div class="mv-btns"><button class="btn btn-sm" type="button" data-dl>Download STL</button><button class="btn btn-sm btn-ghost" type="button" data-reset>Reset view</button></div>`;
     el.appendChild(ui);
     ui.addEventListener('input', e => {
       const k = e.target.dataset.p; if (!k) return;
-      p[k] = +e.target.value; ui.querySelector(`[data-out="${k}"]`).textContent = p[k] + (m.params[k].label.includes('°') ? '' : ' mm');
+      p[k] = +e.target.value; ui.querySelector(`[data-out="${k}"]`).textContent = p[k] + unit(m.params[k]);
       sc.remove(obj); dispose(obj); obj = build(id, p, color); sc.add(obj);
     });
     ui.querySelector('[data-dl]').addEventListener('click', () => downloadSTL(obj, el.dataset.name || id));

@@ -6,12 +6,14 @@ const PEOPLE = {
   dana:    { name: 'Dana K.', role: 'Disability hacker', img: 'assets/img/p-dana.jpg' },
   marcus:  { name: 'Marcus T.', role: 'Disability hacker', img: 'assets/img/p-marcus.jpg' },
   priya:   { name: 'Priya S.', role: 'Disability hacker', img: 'assets/img/p-priya.jpg' },
-  trevor:  { name: 'Trevor',  role: 'Student maker, Olin', img: 'assets/img/trevor.png' },
+  becky:   { name: 'Becky',   role: 'Disability hacker', img: 'assets/img/becky.png' },
+  camille: { name: 'Camille', role: 'Student maker, Olin', img: 'assets/img/team-camille.jpg' },
   leo:     { name: 'Leo M.',  role: 'Makerspace lead', img: 'assets/img/p-leo.jpg' }
 };
 
 const DESIGNS = [
   { id: 'hair-tie-ring', title: 'One-handed hair-tie ring', cat: 'Personal care', desc: 'A finger ring with a flared lip that holds a hair tie open so you can make a ponytail with one hand.', img: 'assets/img/ring-v2-yellow.png', tint: '--t-review', by: 'river', featured: true, tags: 'hair ponytail stroke one hand ring elastic' },
+  { id: 'long-reach-clamp', title: 'Long-reach clamp', cat: 'Personal care', desc: 'A spring clamp on 24-inch PVC handles. The long, stiff handles add reach and let the clamp close fully, for a personal-care routine you can do on your own.', photo: 'assets/img/designs/long-reach-clamp.jpg', tint: '--t-user', by: 'becky', featured: true, tags: 'clamp reach long handle personal care grip squeeze pvc' },
   { id: 'jar-opener', title: 'Wide-grip jar opener', cat: 'Kitchen', desc: 'A long lever arm clamps over the lid, so you turn it with your whole arm instead of pinch strength.', photo: 'assets/img/designs/jar-opener.jpg', tint: '--t-maker', by: 'dana', featured: true, tags: 'jar lid arthritis grip twist kitchen' },
   { id: 'key-turner', title: 'Paddle key turner', cat: 'Home', desc: 'A wide paddle that clips over a house key so you can turn locks with your palm instead of your fingertips.', photo: 'assets/img/designs/key-turner.jpg', tint: '--t-hacker', by: 'marcus', featured: true, tags: 'key lock door turn pinch tremor' },
   { id: 'pen-grip', title: 'Ridged pen grip', cat: 'Writing & tech', desc: 'A soft, ridged sleeve that slides over most pens and pencils, so you can write without a tight pinch.', photo: 'assets/img/designs/pen-grip.jpg', tint: '--t-symbio', by: 'priya', featured: false, tags: 'pen write sign tremor parkinsons grip' },
